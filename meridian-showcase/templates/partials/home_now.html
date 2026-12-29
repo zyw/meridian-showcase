@@ -5,9 +5,9 @@
         {% if theme.config.now_eyebrow %}
           <span class="eyebrow">{{ theme.config.now_eyebrow }}</span>
         {% endif %}
-        <h2 class="section-title">{{ theme.config.now_title | default(value='此刻专注与产品生态') }}</h2>
+        <h2 class="section-title" data-i18n-auto>{{ theme.config.now_title | default(value='此刻专注与产品生态') }}</h2>
         {% if theme.config.now_status %}
-          <p class="now-status">{{ theme.config.now_status }}</p>
+          <p class="now-status" data-i18n-auto>{{ theme.config.now_status }}</p>
         {% endif %}
       </div>
 
@@ -16,8 +16,8 @@
           {% for m in theme.config.now_metrics %}
             {% if m.label or m.value %}
               <div class="metric-card">
-                <div class="metric-card__label">{{ m.label }}</div>
-                <div class="metric-card__value">{{ m.value }}</div>
+                <div class="metric-card__label" data-i18n-auto>{{ m.label }}</div>
+                <div class="metric-card__value" data-i18n-auto>{{ m.value }}</div>
               </div>
             {% endif %}
           {% endfor %}

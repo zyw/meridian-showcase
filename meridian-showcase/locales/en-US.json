@@ -4,8 +4,23 @@
     "vision": "Vision",
     "projects": "Projects",
     "posts": "Blog",
+    "about": "About",
     "search": "Search",
-    "rss": "RSS"
+    "rss": "RSS",
+    "theme_toggle": "Toggle color theme",
+    "lang_switch": "切换为中文",
+    "menu_toggle": "Toggle navigation menu",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "back_to_top": "Back to top",
+    "close": "Close"
+  },
+  "footer": {
+    "products": "Products",
+    "opensource": "Open Source & Tools",
+    "navigation": "Navigation",
+    "personal_site": "Personal Site"
   },
   "banner": {
     "visit": "Visit Website",

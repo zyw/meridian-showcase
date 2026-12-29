@@ -10,12 +10,13 @@
         type="search"
         id="ms-search-input"
         placeholder="{{ t(key='search.placeholder') }}"
+        data-i18n-placeholder="search.placeholder"
         autocomplete="off"
       />
       <button type="button" class="search-modal__esc" data-search-close>ESC</button>
     </div>
     <div class="search-modal__results" id="ms-search-results">
-      <p class="search-modal__hint">{{ t(key='search.hint') }}</p>
+      <p class="search-modal__hint" data-i18n="search.hint">{{ t(key='search.hint') }}</p>
     </div>
   </div>
 </div>

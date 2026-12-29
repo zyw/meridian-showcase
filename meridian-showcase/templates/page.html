@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 {% block body_class %}page-standalone{% endblock %}
-{% block title %}{{ page.title }} - {{ site.name }}{% endblock %}
+{% block title %}{{ page.title }} - {{ theme.config.brand_name | default(value=site.name) }}{% endblock %}
 {% block content %}
   <article class="article-shell">
     <div class="wrap article-wrap">
@@ -15,9 +15,9 @@
         </div>
 
         {% if page.toc %}
-          <aside class="article-toc" aria-label="{{ t(key='posts.toc') }}">
+          <aside class="article-toc" aria-label="{{ t(key='posts.toc') }}" data-i18n-aria="posts.toc">
             <div class="toc-box">
-              <div class="toc-box__title">{{ t(key='posts.toc') }}</div>
+              <div class="toc-box__title" data-i18n="posts.toc">{{ t(key='posts.toc') }}</div>
               <nav class="toc-list">
                 {% for h in page.toc %}
                   <a class="toc-item toc-item--l{{ h.level | default(value=2) }}" href="#{{ h.id }}">{{ h.text }}</a>

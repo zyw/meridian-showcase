@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 {% block body_class %}page-post{% endblock %}
-{% block title %}{{ post.title }} - {{ site.name }}{% endblock %}
+{% block title %}{{ post.title }} - {{ theme.config.brand_name | default(value=site.name) }}{% endblock %}
 {% block content %}
   <div class="read-progress" id="ms-read-progress" aria-hidden="true"></div>
 
@@ -14,7 +14,7 @@
             <span class="post-cat">{{ post.category }}</span>
           {% endif %}
           <span class="meta-sep">·</span>
-          <span>{{ post.reading_minutes }} {{ t(key='posts.min_read') }}</span>
+          <span>{{ post.reading_minutes }} <span data-i18n="posts.min_read">{{ t(key='posts.min_read') }}</span></span>
         </div>
         <h1 class="article-title">{{ post.title }}</h1>
         {% if post.summary %}
@@ -40,9 +40,9 @@
         </div>
 
         {% if post.toc %}
-          <aside class="article-toc" aria-label="{{ t(key='posts.toc') }}">
+          <aside class="article-toc" aria-label="{{ t(key='posts.toc') }}" data-i18n-aria="posts.toc">
             <div class="toc-box">
-              <div class="toc-box__title">{{ t(key='posts.toc') }}</div>
+              <div class="toc-box__title" data-i18n="posts.toc">{{ t(key='posts.toc') }}</div>
               <nav class="toc-list">
                 {% for h in post.toc %}
                   <a class="toc-item toc-item--l{{ h.level | default(value=2) }}" href="#{{ h.id }}">{{ h.text }}</a>
@@ -57,7 +57,7 @@
         <nav class="article-pager" aria-label="相邻文章">
           {% if post.prev_post %}
             <a class="pager-card" href="{{ post.prev_post.url }}">
-              <span class="pager-card__label">← {{ t(key='posts.prev') }}</span>
+              <span class="pager-card__label">← <span data-i18n="posts.prev">{{ t(key='posts.prev') }}</span></span>
               <span class="pager-card__title">{{ post.prev_post.title }}</span>
             </a>
           {% else %}
@@ -65,7 +65,7 @@
           {% endif %}
           {% if post.next_post %}
             <a class="pager-card pager-card--right" href="{{ post.next_post.url }}">
-              <span class="pager-card__label">{{ t(key='posts.next') }} →</span>
+              <span class="pager-card__label"><span data-i18n="posts.next">{{ t(key='posts.next') }}</span> →</span>
               <span class="pager-card__title">{{ post.next_post.title }}</span>
             </a>
           {% endif %}

@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 {% block body_class %}page-home{% endblock %}
-{% block title %}{{ site.name | default(value='v5ai.xin') }}{% if site.description %} · {{ site.description }}{% endif %}{% endblock %}
+{% block title %}{{ theme.config.brand_name | default(value=site.name) | default(value='v5ai.xin') }}{% if site.description %} · {{ site.description }}{% endif %}{% endblock %}
 {% block content %}
   {% if theme.config.home_sections %}
     {% for sec in theme.config.home_sections %}

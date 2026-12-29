@@ -5,13 +5,13 @@
         {% if theme.config.projects_eyebrow %}
           <span class="eyebrow">{{ theme.config.projects_eyebrow }}</span>
         {% endif %}
-        <h2 class="section-title">{{ theme.config.projects_title | default(value='产品与项目矩阵') }}</h2>
+        <h2 class="section-title" data-i18n-auto>{{ theme.config.projects_title | default(value='产品与项目矩阵') }}</h2>
         {% if theme.config.projects_subtitle %}
-          <p class="section-subtitle">{{ theme.config.projects_subtitle }}</p>
+          <p class="section-subtitle" data-i18n-auto>{{ theme.config.projects_subtitle }}</p>
         {% endif %}
       </div>
       <a class="sec-more" href="/projects/">
-        {{ t(key='projects.all') }} <span aria-hidden="true">→</span>
+        <span data-i18n="projects.all">{{ t(key='projects.all') }}</span> <span aria-hidden="true">→</span>
       </a>
     </div>
 
@@ -36,7 +36,7 @@
               {% if theme.config.show_uptime_dot != false %}
                 <span class="status-chip {% if p.online %}status-chip--up{% else %}status-chip--down{% endif %}">
                   <span class="status-dot" aria-hidden="true"></span>
-                  {% if p.online %}{{ t(key='projects.online') }}{% else %}{{ t(key='projects.offline') }}{% endif %}
+                  {% if p.online %}<span data-i18n="projects.online">{{ t(key='projects.online') }}</span>{% else %}<span data-i18n="projects.offline">{{ t(key='projects.offline') }}</span>{% endif %}
                 </span>
               {% endif %}
             </div>
@@ -75,7 +75,7 @@
                   {{ p.url | default(value=t(key='projects.visit')) }} <span aria-hidden="true">↗</span>
                 </a>
                 {% if p.repo_url %}
-                  <a class="project-repo" href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer">{{ t(key='projects.repo') }}</a>
+                  <a class="project-repo" href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer" data-i18n="projects.repo">{{ t(key='projects.repo') }}</a>
                 {% endif %}
               </div>
             </div>
@@ -95,15 +95,15 @@
                     <div class="project-card__placeholder project-card__placeholder--baize"><span>BAIZE</span></div>
                   {% endif %}
                   {% if theme.config.show_uptime_dot != false %}
-                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span>{{ t(key='projects.online') }}</span>
+                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
                 </div>
                 <div class="project-card__body">
                   <div class="project-card__head">
-                    <h3 class="project-card__title"><a href="{{ theme.config.banner_baize_url | default(value='https://baize.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">{{ theme.config.banner_baize_title | default(value='白泽 · Baize') }}</a></h3>
+                    <h3 class="project-card__title"><a href="{{ theme.config.banner_baize_url | default(value='https://baize.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.banner_baize_title | default(value='白泽 · Baize') }}</a></h3>
                   </div>
-                  <p class="project-card__desc">{{ theme.config.banner_baize_subtitle }}</p>
-                  <div class="project-card__tags"><span class="tag-pill">{{ theme.config.banner_baize_badge | default(value='Agent Runtime') }}</span><span class="tag-pill">gRPC</span></div>
+                  <p class="project-card__desc" data-i18n-auto>{{ theme.config.banner_baize_subtitle }}</p>
+                  <div class="project-card__tags"><span class="tag-pill" data-i18n-auto>{{ theme.config.banner_baize_badge | default(value='Agent Runtime') }}</span><span class="tag-pill">gRPC</span></div>
                   <div class="project-card__foot">
                     <a class="project-link" href="{{ theme.config.banner_baize_url | default(value='https://baize.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">baize.v5ai.xin <span aria-hidden="true">↗</span></a>
                   </div>
@@ -118,15 +118,15 @@
                     <div class="project-card__placeholder project-card__placeholder--heron"><span>HERON</span></div>
                   {% endif %}
                   {% if theme.config.show_uptime_dot != false %}
-                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span>{{ t(key='projects.online') }}</span>
+                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
                 </div>
                 <div class="project-card__body">
                   <div class="project-card__head">
-                    <h3 class="project-card__title"><a href="{{ theme.config.banner_heron_url | default(value='https://heron.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">{{ theme.config.banner_heron_title | default(value='苍鹭 · Heron') }}</a></h3>
+                    <h3 class="project-card__title"><a href="{{ theme.config.banner_heron_url | default(value='https://heron.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.banner_heron_title | default(value='苍鹭 · Heron') }}</a></h3>
                   </div>
-                  <p class="project-card__desc">{{ theme.config.banner_heron_subtitle }}</p>
-                  <div class="project-card__tags"><span class="tag-pill">{{ theme.config.banner_heron_badge | default(value='Skill Manager') }}</span><span class="tag-pill">Rust / Tauri</span></div>
+                  <p class="project-card__desc" data-i18n-auto>{{ theme.config.banner_heron_subtitle }}</p>
+                  <div class="project-card__tags"><span class="tag-pill" data-i18n-auto>{{ theme.config.banner_heron_badge | default(value='Skill Manager') }}</span><span class="tag-pill">Rust / Tauri</span></div>
                   <div class="project-card__foot">
                     <a class="project-link" href="{{ theme.config.banner_heron_url | default(value='https://heron.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">heron.v5ai.xin <span aria-hidden="true">↗</span></a>
                   </div>
@@ -141,15 +141,15 @@
                     <div class="project-card__placeholder project-card__placeholder--kingfisher"><span>KINGFISHER</span></div>
                   {% endif %}
                   {% if theme.config.show_uptime_dot != false %}
-                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span>{{ t(key='projects.online') }}</span>
+                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
                 </div>
                 <div class="project-card__body">
                   <div class="project-card__head">
-                    <h3 class="project-card__title"><a href="{{ theme.config.banner_kingfisher_url | default(value='https://kingfisher.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">{{ theme.config.banner_kingfisher_title | default(value='翠鸟 · Kingfisher') }}</a></h3>
+                    <h3 class="project-card__title"><a href="{{ theme.config.banner_kingfisher_url | default(value='https://kingfisher.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.banner_kingfisher_title | default(value='翠鸟 · Kingfisher') }}</a></h3>
                   </div>
-                  <p class="project-card__desc">{{ theme.config.banner_kingfisher_subtitle }}</p>
-                  <div class="project-card__tags"><span class="tag-pill">{{ theme.config.banner_kingfisher_badge | default(value='Desktop Suite') }}</span><span class="tag-pill">macOS / Win</span></div>
+                  <p class="project-card__desc" data-i18n-auto>{{ theme.config.banner_kingfisher_subtitle }}</p>
+                  <div class="project-card__tags"><span class="tag-pill" data-i18n-auto>{{ theme.config.banner_kingfisher_badge | default(value='Desktop Suite') }}</span><span class="tag-pill">macOS / Win</span></div>
                   <div class="project-card__foot">
                     <a class="project-link" href="{{ theme.config.banner_kingfisher_url | default(value='https://kingfisher.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">kingfisher.v5ai.xin <span aria-hidden="true">↗</span></a>
                   </div>
@@ -164,15 +164,15 @@
                     <div class="project-card__placeholder project-card__placeholder--nudge"><span>NUDGE</span></div>
                   {% endif %}
                   {% if theme.config.show_uptime_dot != false %}
-                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span>{{ t(key='projects.online') }}</span>
+                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
                 </div>
                 <div class="project-card__body">
                   <div class="project-card__head">
-                    <h3 class="project-card__title"><a href="{{ theme.config.banner_nudge_url | default(value='https://nudge.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">{{ theme.config.banner_nudge_title | default(value='轻推 · Nudge') }}</a></h3>
+                    <h3 class="project-card__title"><a href="{{ theme.config.banner_nudge_url | default(value='https://nudge.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.banner_nudge_title | default(value='轻推 · Nudge') }}</a></h3>
                   </div>
-                  <p class="project-card__desc">{{ theme.config.banner_nudge_subtitle }}</p>
-                  <div class="project-card__tags"><span class="tag-pill">{{ theme.config.banner_nudge_badge | default(value='Reminder') }}</span><span class="tag-pill">Android / iOS</span></div>
+                  <p class="project-card__desc" data-i18n-auto>{{ theme.config.banner_nudge_subtitle }}</p>
+                  <div class="project-card__tags"><span class="tag-pill" data-i18n-auto>{{ theme.config.banner_nudge_badge | default(value='Reminder') }}</span><span class="tag-pill">Android / iOS</span></div>
                   <div class="project-card__foot">
                     <a class="project-link" href="{{ theme.config.banner_nudge_url | default(value='https://nudge.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">nudge.v5ai.xin <span aria-hidden="true">↗</span></a>
                   </div>
@@ -187,15 +187,15 @@
                     <div class="project-card__placeholder project-card__placeholder--ai"><span>V5AI-NB</span></div>
                   {% endif %}
                   {% if theme.config.show_uptime_dot != false %}
-                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span>{{ t(key='projects.online') }}</span>
+                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
                 </div>
                 <div class="project-card__body">
                   <div class="project-card__head">
-                    <h3 class="project-card__title"><a href="{{ theme.config.banner_ai_url | default(value='https://ai.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">{{ theme.config.banner_ai_title | default(value='v5ai-nb · AI 平台') }}</a></h3>
+                    <h3 class="project-card__title"><a href="{{ theme.config.banner_ai_url | default(value='https://ai.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.banner_ai_title | default(value='v5ai-nb · AI 平台') }}</a></h3>
                   </div>
-                  <p class="project-card__desc">{{ theme.config.banner_ai_subtitle }}</p>
-                  <div class="project-card__tags"><span class="tag-pill">{{ theme.config.banner_ai_badge | default(value='AI Platform') }}</span><span class="tag-pill">Spring Boot 4</span></div>
+                  <p class="project-card__desc" data-i18n-auto>{{ theme.config.banner_ai_subtitle }}</p>
+                  <div class="project-card__tags"><span class="tag-pill" data-i18n-auto>{{ theme.config.banner_ai_badge | default(value='AI Platform') }}</span><span class="tag-pill">Spring Boot 4</span></div>
                   <div class="project-card__foot">
                     <a class="project-link" href="{{ theme.config.banner_ai_url | default(value='https://ai.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">ai.v5ai.xin <span aria-hidden="true">↗</span></a>
                   </div>
@@ -210,15 +210,15 @@
                     <div class="project-card__placeholder project-card__placeholder--v5md"><span>V5MD</span></div>
                   {% endif %}
                   {% if theme.config.show_uptime_dot != false %}
-                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span>{{ t(key='projects.online') }}</span>
+                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
                 </div>
                 <div class="project-card__body">
                   <div class="project-card__head">
-                    <h3 class="project-card__title"><a href="{{ theme.config.banner_v5md_url | default(value='https://v5md.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">{{ theme.config.banner_v5md_title | default(value='v5md · 编辑器') }}</a></h3>
+                    <h3 class="project-card__title"><a href="{{ theme.config.banner_v5md_url | default(value='https://v5md.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.banner_v5md_title | default(value='v5md · 编辑器') }}</a></h3>
                   </div>
-                  <p class="project-card__desc">{{ theme.config.banner_v5md_subtitle }}</p>
-                  <div class="project-card__tags"><span class="tag-pill">{{ theme.config.banner_v5md_badge | default(value='Markdown') }}</span><span class="tag-pill">Vue / React</span></div>
+                  <p class="project-card__desc" data-i18n-auto>{{ theme.config.banner_v5md_subtitle }}</p>
+                  <div class="project-card__tags"><span class="tag-pill" data-i18n-auto>{{ theme.config.banner_v5md_badge | default(value='Markdown') }}</span><span class="tag-pill">Vue / React</span></div>
                   <div class="project-card__foot">
                     <a class="project-link" href="{{ theme.config.banner_v5md_url | default(value='https://v5md.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5md.v5ai.xin <span aria-hidden="true">↗</span></a>
                   </div>
@@ -233,15 +233,15 @@
                     <div class="project-card__placeholder project-card__placeholder--v5notes"><span>V5NOTES</span></div>
                   {% endif %}
                   {% if theme.config.show_uptime_dot != false %}
-                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span>{{ t(key='projects.online') }}</span>
+                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
                 </div>
                 <div class="project-card__body">
                   <div class="project-card__head">
-                    <h3 class="project-card__title"><a href="{{ theme.config.banner_v5notes_url | default(value='https://v5notes.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">{{ theme.config.banner_v5notes_title | default(value='V5notes · 云笔记') }}</a></h3>
+                    <h3 class="project-card__title"><a href="{{ theme.config.banner_v5notes_url | default(value='https://v5notes.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.banner_v5notes_title | default(value='V5notes · 云笔记') }}</a></h3>
                   </div>
-                  <p class="project-card__desc">{{ theme.config.banner_v5notes_subtitle }}</p>
-                  <div class="project-card__tags"><span class="tag-pill">{{ theme.config.banner_v5notes_badge | default(value='Cloud Notes') }}</span><span class="tag-pill">Self-Hosted</span></div>
+                  <p class="project-card__desc" data-i18n-auto>{{ theme.config.banner_v5notes_subtitle }}</p>
+                  <div class="project-card__tags"><span class="tag-pill" data-i18n-auto>{{ theme.config.banner_v5notes_badge | default(value='Cloud Notes') }}</span><span class="tag-pill">Self-Hosted</span></div>
                   <div class="project-card__foot">
                     <a class="project-link" href="{{ theme.config.banner_v5notes_url | default(value='https://v5notes.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5notes.v5ai.xin <span aria-hidden="true">↗</span></a>
                   </div>
@@ -256,15 +256,15 @@
                     <div class="project-card__placeholder project-card__placeholder--v5xs"><span>V5XS</span></div>
                   {% endif %}
                   {% if theme.config.show_uptime_dot != false %}
-                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span>{{ t(key='projects.online') }}</span>
+                    <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
                 </div>
                 <div class="project-card__body">
                   <div class="project-card__head">
-                    <h3 class="project-card__title"><a href="{{ theme.config.banner_v5xs_url | default(value='https://v5xs.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">{{ theme.config.banner_v5xs_title | default(value='v5xs for macOS') }}</a></h3>
+                    <h3 class="project-card__title"><a href="{{ theme.config.banner_v5xs_url | default(value='https://v5xs.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.banner_v5xs_title | default(value='v5xs for macOS') }}</a></h3>
                   </div>
-                  <p class="project-card__desc">{{ theme.config.banner_v5xs_subtitle }}</p>
-                  <div class="project-card__tags"><span class="tag-pill">{{ theme.config.banner_v5xs_badge | default(value='macOS Monitor') }}</span><span class="tag-pill">SwiftUI</span></div>
+                  <p class="project-card__desc" data-i18n-auto>{{ theme.config.banner_v5xs_subtitle }}</p>
+                  <div class="project-card__tags"><span class="tag-pill" data-i18n-auto>{{ theme.config.banner_v5xs_badge | default(value='macOS Monitor') }}</span><span class="tag-pill">SwiftUI</span></div>
                   <div class="project-card__foot">
                     <a class="project-link" href="{{ theme.config.banner_v5xs_url | default(value='https://v5xs.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5xs.v5ai.xin <span aria-hidden="true">↗</span></a>
                   </div>
@@ -275,7 +275,7 @@
         {% endfor %}
       </div>
     {% else %}
-      <p class="empty-state">{{ t(key='projects.empty') }}</p>
+      <p class="empty-state" data-i18n="projects.empty">{{ t(key='projects.empty') }}</p>
     {% endif %}
   </div>
 </section>

@@ -9,7 +9,7 @@
     "feedback_enabled": true,
     "analytics_enabled": false,
     "navigation": [
-      { "label": "远景", "url": "/#vision" },
+      { "label": "愿景", "url": "/#vision" },
       { "label": "项目", "url": "/projects/" },
       { "label": "文章", "url": "/posts/" },
       { "label": "关于", "url": "/pages/about/" },

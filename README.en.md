@@ -46,7 +46,7 @@ bubo-theme/
 │   ├── preview-server.mjs             # Zero-dependency local preview server
 │   └── pack.mjs                       # Manifest validator & .zip packager
 ├── dist/
-│   └── meridian-showcase-1.0.0.zip    # Upload-ready Bubo CMS theme package
+│   └── meridian-showcase-1.0.2.zip    # Upload-ready Bubo CMS theme package
 └── meridian-showcase/                 # Standard Bubo CMS theme root
     ├── theme.json                     # Theme manifest & 81-field settings_schema
     ├── preview.svg                    # Theme cover preview (1200×750)
@@ -86,7 +86,7 @@ bubo-theme/
 ### 1. Install in Bubo CMS
 
 1. Open your Bubo Admin Console: `https://bubo-admin.v5ai.xin/cms?tab=themes`.
-2. Click **Upload Theme** and select [dist/meridian-showcase-1.0.0.zip](./dist/meridian-showcase-1.0.0.zip).
+2. Click **Upload Theme** and select [dist/meridian-showcase-1.0.2.zip](./dist/meridian-showcase-1.0.2.zip).
 3. Bubo automatically validates `theme.json`, SemVer versioning, and all template syntax.
 
 ### 2. Upload Product Banners & Reorder Slides
@@ -181,6 +181,11 @@ Bubo Admin dynamically renders settings forms from `settings_schema`. During SSG
 
 | Group | Key | Type | Default / Purpose |
 | :--- | :--- | :--- | :--- |
+| **Brand Identity** | `brand_logo` | `image` | Header logo image (falls back to site icon, avatar, or text mark) |
+| | `brand_logo_text` | `text` | `M` (fallback monogram when no logo image is set) |
+| | `logo_size` / `logo_radius` | `number` | `28` / `8` (px) |
+| | `brand_name` | `text` | Brand / site name (falls back to `site.name` when empty) |
+| | `brand_domain` | `text` | `v5ai.xin` (domain pill beside brand name; leave empty to hide) |
 | **Layout & Appearance** | `home_sections` | `sections` | `banner` → `vision` → `projects` → `posts` → `now` → `connect` |
 | | `color_mode` | `select` | `light` / `dark` / `auto` |
 | | `accent_color` | `color` | `#2563EB` (maps to `--accent`) |
@@ -188,7 +193,6 @@ Bubo Admin dynamically renders settings forms from `settings_schema`. During SSG
 | | `banner_autoplay` | `boolean` | `true` |
 | | `banner_interval` | `number` | `5500` (2500–15000 ms) |
 | | `show_uptime_dot` | `boolean` | `true` (toggles live uptime dot on project cards) |
-| | `logo_size` / `logo_radius` | `number` | `28` / `8` (px) |
 | | `custom_css` | `code` | Custom CSS overrides |
 | **Banner Order** | `banner_slides` | `sections` | 8 IDs: `baize`, `heron`, `kingfisher`, `nudge`, `ai`, `v5md`, `v5notes`, `v5xs` |
 | **Banner Assets (×8)** | `banner_<id>_image` | `image` | Full-bleed banner image (falls back to curated gradient canvas) |
@@ -196,8 +200,7 @@ Bubo Admin dynamically renders settings forms from `settings_schema`. During SSG
 | | `banner_<id>_badge` | `text` | Product category badge |
 | | `banner_<id>_subtitle` | `textarea` | Short product summary |
 | | `banner_<id>_url` | `text` | Official product URL |
-| **Mission & Vision** | `brand_domain` | `text` | `v5ai.xin` |
-| | `about_eyebrow` / `about_title` | `text` | Section eyebrow & heading |
+| **Mission & Vision** | `about_eyebrow` / `about_title` | `text` | Section eyebrow & heading |
 | | `about_lead` / `about_body` | `textarea` | Lead paragraph & supporting copy |
 | | `vision_title` / `vision_statement` | `text` / `textarea` | Vision card title & manifesto |
 | | `github_url` / `github_label` | `text` | GitHub link & button text |

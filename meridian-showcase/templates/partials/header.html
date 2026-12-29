@@ -1,16 +1,16 @@
 <header class="site-head" id="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="/">
-      {% if site.icon_url or profile.avatar_url %}
+      {% if theme.config.brand_logo or site.icon_url or profile.avatar_url %}
         <img
           class="brand__avatar"
-          src="{{ site.icon_url | default(value=profile.avatar_url) }}"
-          alt="{{ site.name | default(value='v5ai') }}"
+          src="{{ theme.config.brand_logo | default(value=site.icon_url) | default(value=profile.avatar_url) }}"
+          alt="{{ theme.config.brand_name | default(value=site.name) | default(value='v5ai') }}"
         />
       {% else %}
-        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__mark" aria-hidden="true">{{ theme.config.brand_logo_text | default(value='M') }}</span>
       {% endif %}
-      <span class="brand__name">{{ site.name | default(value='平常心') }}</span>
+      <span class="brand__name">{{ theme.config.brand_name | default(value=site.name) | default(value='平常心') }}</span>
       {% if theme.config.brand_domain %}
         <span class="brand__domain">{{ theme.config.brand_domain }}</span>
       {% endif %}
@@ -19,31 +19,34 @@
     <nav class="nav" id="site-nav" aria-label="主导航">
       {% if site.navigation %}
         {% for item in site.navigation %}
-          <a href="{{ item.url | default(value=item.href) }}">{{ item.label | default(value=item.name) }}</a>
+          <a href="{{ item.url | default(value=item.href) }}" data-i18n-auto>{{ item.label | default(value=item.name) }}</a>
         {% endfor %}
       {% else %}
-        <a href="/#vision">{{ t(key='nav.vision') }}</a>
-        <a href="/#projects">{{ t(key='nav.projects') }}</a>
-        <a href="/posts/">{{ t(key='nav.posts') }}</a>
+        <a href="/#vision" data-i18n="nav.vision">{{ t(key='nav.vision') }}</a>
+        <a href="/#projects" data-i18n="nav.projects">{{ t(key='nav.projects') }}</a>
+        <a href="/posts/" data-i18n="nav.posts">{{ t(key='nav.posts') }}</a>
         {% if theme.config.github_url %}
           <a href="{{ theme.config.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
         {% endif %}
       {% endif %}
       {% for pg in pages %}
         {% if not pg.in_nav %}
-          <a href="{{ pg.url }}">{{ pg.title }}</a>
+          <a href="{{ pg.url }}" data-i18n-auto>{{ pg.title }}</a>
         {% endif %}
       {% endfor %}
     </nav>
 
     <div class="head-actions">
-      <button type="button" class="icon-btn" id="ms-search-open" aria-label="{{ t(key='nav.search') }}" title="{{ t(key='nav.search') }} (⌘K)">
+      <button type="button" class="icon-btn" id="ms-search-open" aria-label="{{ t(key='nav.search') }}" title="{{ t(key='nav.search') }} (⌘K)" data-i18n-aria="nav.search" data-i18n-title="nav.search">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="M20 20l-3.5-3.5"></path>
         </svg>
       </button>
-      <button type="button" class="icon-btn" id="ms-theme-toggle" aria-label="切换明暗主题" title="切换明暗主题">
+      <button type="button" class="icon-btn lang-btn" id="ms-lang-toggle" aria-label="{{ t(key='nav.lang_switch') }}" title="{{ t(key='nav.lang_switch') }}" data-i18n-aria="nav.lang_switch" data-i18n-title="nav.lang_switch">
+        <span class="lang-btn__label" id="ms-lang-label">EN</span>
+      </button>
+      <button type="button" class="icon-btn" id="ms-theme-toggle" aria-label="{{ t(key='nav.theme_toggle') }}" title="{{ t(key='nav.theme_toggle') }}" data-i18n-aria="nav.theme_toggle" data-i18n-title="nav.theme_toggle">
         <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -52,7 +55,7 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-      <button type="button" class="icon-btn nav-toggle" id="ms-nav-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav">
+      <button type="button" class="icon-btn nav-toggle" id="ms-nav-toggle" aria-label="{{ t(key='nav.menu_toggle') }}" data-i18n-aria="nav.menu_toggle" aria-expanded="false" aria-controls="site-nav">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>

@@ -5,14 +5,14 @@
         {% if theme.config.about_eyebrow %}
           <span class="eyebrow">{{ theme.config.about_eyebrow }}</span>
         {% endif %}
-        <h1 class="section-title">{{ theme.config.about_title | default(value='把想法做成能长期运行的软件') }}</h1>
+        <h1 class="section-title" data-i18n-auto>{{ theme.config.about_title | default(value='把想法做成能长期运行的软件') }}</h1>
 
         {% if theme.config.about_lead or profile.bio %}
-          <p class="vision-lead">{{ theme.config.about_lead | default(value=profile.bio) }}</p>
+          <p class="vision-lead" data-i18n-auto>{{ theme.config.about_lead | default(value=profile.bio) }}</p>
         {% endif %}
 
         {% if theme.config.about_body %}
-          <p class="vision-body">{{ theme.config.about_body }}</p>
+          <p class="vision-body" data-i18n-auto>{{ theme.config.about_body }}</p>
         {% endif %}
 
         <div class="identity-links">
@@ -52,8 +52,8 @@
 
       <div class="vision-card">
         <div class="vision-card__quote">
-          <span class="vision-card__tag">{{ theme.config.vision_title | default(value='我的远景') }}</span>
-          <p class="vision-card__text">{{ theme.config.vision_statement }}</p>
+          <span class="vision-card__tag" data-i18n-auto>{{ theme.config.vision_title | default(value='我的愿景') }}</span>
+          <p class="vision-card__text" data-i18n-auto>{{ theme.config.vision_statement }}</p>
         </div>
 
         {% if theme.config.about_pillars %}
@@ -63,8 +63,8 @@
                 <div class="pillar-item">
                   <span class="pillar-item__num">0{{ loop.index }}</span>
                   <div class="pillar-item__body">
-                    <h3>{{ item.label }}</h3>
-                    <p>{{ item.value }}</p>
+                    <h3 data-i18n-auto>{{ item.label }}</h3>
+                    <p data-i18n-auto>{{ item.value }}</p>
                   </div>
                 </div>
               {% endif %}

@@ -1,20 +1,20 @@
 {% extends "layouts/base.html" %}
 {% block body_class %}page-archive{% endblock %}
-{% block title %}{{ t(key='posts.all') }} - {{ site.name }}{% endblock %}
+{% block title %}{{ t(key='posts.all') }} - {{ theme.config.brand_name | default(value=site.name) }}{% endblock %}
 {% block content %}
   <section class="section section--archive">
     <div class="wrap">
       <div class="archive-head">
         <span class="eyebrow">{{ theme.config.posts_eyebrow | default(value='WRITING') }}</span>
-        <h1 class="section-title">{{ t(key='posts.all') }}</h1>
+        <h1 class="section-title" data-i18n="posts.all">{{ t(key='posts.all') }}</h1>
         {% if theme.config.posts_subtitle %}
-          <p class="section-subtitle">{{ theme.config.posts_subtitle }}</p>
+          <p class="section-subtitle" data-i18n-auto>{{ theme.config.posts_subtitle }}</p>
         {% endif %}
       </div>
 
       {% if categories %}
         <div class="taxonomy-bar" aria-label="文章分类">
-          <a class="tax-chip tax-chip--active" href="/posts/">{{ t(key='posts.all') }}</a>
+          <a class="tax-chip tax-chip--active" href="/posts/" data-i18n="posts.all">{{ t(key='posts.all') }}</a>
           {% for cat in categories %}
             <a class="tax-chip" href="{{ cat.url }}">{{ cat.name }}</a>
           {% endfor %}
@@ -38,7 +38,7 @@
                     <span class="post-cat">{{ post.category }}</span>
                   {% endif %}
                   <span class="meta-sep">·</span>
-                  <span>{{ post.reading_minutes }} {{ t(key='posts.min_read') }}</span>
+                  <span>{{ post.reading_minutes }} <span data-i18n="posts.min_read">{{ t(key='posts.min_read') }}</span></span>
                 </div>
                 <h2 class="post-row__title">
                   <a href="{{ post.url }}">{{ post.title }}</a>
@@ -61,13 +61,13 @@
         {% if pagination and pagination.total_pages > 1 %}
           <nav class="pagination" aria-label="文章分页">
             {% if pagination.prev_url %}
-              <a class="btn btn--outline" href="{{ pagination.prev_url }}">← {{ t(key='posts.prev_page') }}</a>
+              <a class="btn btn--outline" href="{{ pagination.prev_url }}">← <span data-i18n="posts.prev_page">{{ t(key='posts.prev_page') }}</span></a>
             {% else %}
               <span class="pagination__spacer"></span>
             {% endif %}
             <span class="pagination__info">{{ pagination.current_page }} / {{ pagination.total_pages }}</span>
             {% if pagination.next_url %}
-              <a class="btn btn--outline" href="{{ pagination.next_url }}">{{ t(key='posts.next_page') }} →</a>
+              <a class="btn btn--outline" href="{{ pagination.next_url }}"><span data-i18n="posts.next_page">{{ t(key='posts.next_page') }}</span> →</a>
             {% else %}
               <span class="pagination__spacer"></span>
             {% endif %}
@@ -75,7 +75,7 @@
         {% endif %}
       {% else %}
         <div class="empty-card">
-          <p>{{ t(key='posts.empty') }}</p>
+          <p data-i18n="posts.empty">{{ t(key='posts.empty') }}</p>
         </div>
       {% endif %}
     </div>

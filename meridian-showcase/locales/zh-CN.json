@@ -1,11 +1,26 @@
 {
   "nav": {
     "home": "首页",
-    "vision": "远景",
+    "vision": "愿景",
     "projects": "项目",
     "posts": "文章",
+    "about": "关于",
     "search": "搜索",
-    "rss": "RSS"
+    "rss": "RSS",
+    "theme_toggle": "切换明暗主题",
+    "lang_switch": "Switch to English",
+    "menu_toggle": "打开导航菜单",
+    "skip": "跳转到正文"
+  },
+  "common": {
+    "back_to_top": "回到顶部",
+    "close": "关闭"
+  },
+  "footer": {
+    "products": "产品矩阵",
+    "opensource": "开源与工具",
+    "navigation": "站内导航",
+    "personal_site": "个人官网"
   },
   "banner": {
     "visit": "访问官网",

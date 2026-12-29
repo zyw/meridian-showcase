@@ -2,7 +2,7 @@
 
 **简体中文** | [English](./README.en.md)
 
-**Meridian Showcase（子午展台）** 是一套严格遵循 **《Bubo CMS 主题开发规范 v1》** 打造的旗舰级个人官网与多产品矩阵主题。它专为同时维护多款产品与技术博客的独立开发者设计：首屏以 **100% 视口等宽的全幅滚动 Banner** 展示产品矩阵，向下依次衔接「我在做的事与远景」「产品封面矩阵」「最新博客文章」「此刻专注与生态概览」以及「友链与交流共创」。
+**Meridian Showcase（子午展台）** 是一套严格遵循 **《Bubo CMS 主题开发规范 v1》** 打造的旗舰级个人官网与多产品矩阵主题。它专为同时维护多款产品与技术博客的独立开发者设计：首屏以 **100% 视口等宽的全幅滚动 Banner** 展示产品矩阵，向下依次衔接「我在做的事与愿景」「产品封面矩阵」「最新博客文章」「此刻专注与生态概览」以及「友链与交流共创」。
 
 ---
 
@@ -28,7 +28,7 @@
 
 - **首屏与屏幕等宽的全幅滚动 Banner**：支持自动轮播、悬停暂停、左右切换、触屏滑动、键盘方向键、底部产品快捷 Dock 切换；后台支持通过媒体库为每个产品官网上传专属 Banner 图，并支持拖拽或 `↑ / ↓` 实时调整顺序与显隐。
 - **预置 8 大产品默认数据**：开箱即用覆盖 `baize.v5ai.xin`、`heron.v5ai.xin`、`kingfisher.v5ai.xin`、`nudge.v5ai.xin`、`ai.v5ai.xin`、`v5md.v5ai.xin`、`v5notes.v5ai.xin`、`v5xs.v5ai.xin`，未上传图片时自动呈现各产品专属渐变艺术画布。
-- **模块化首页编排**：全部 6 个首页板块（Banner、远景、项目矩阵、博客文章、Now 生态、友链与交流）均支持后台拖拽排序与一键隐藏。
+- **模块化首页编排**：全部 6 个首页板块（Banner、愿景、项目矩阵、博客文章、Now 生态、友链与交流）均支持后台拖拽排序与一键隐藏。
 - **自动联动 Bubo CMS 能力**：无缝集成 Uptime 在线状态绿点、站点导航、独立页、分类/标签归档、目录大纲（TOC）、阅读进度条、`⌘K / Ctrl+K` 零后端全文搜索（`/search.json`）、RSS/Atom 订阅与 Bubo 留言反馈组件。
 - **零依赖本地预览与一键打包**：仓库自带 Node.js 本地预览服务器与打包脚本，无需启动 Bubo 服务端即可实时开发调试。
 
@@ -46,7 +46,7 @@ bubo-theme/
 │   ├── preview-server.mjs             # 零依赖本地实时预览服务器（复刻 Bubo 模板引擎）
 │   └── pack.mjs                       # 主题校验与 .zip 打包脚本
 ├── dist/
-│   └── meridian-showcase-1.0.0.zip    # 可直接上传到 Bubo 后台的标准主题压缩包
+│   └── meridian-showcase-1.0.2.zip    # 可直接上传到 Bubo 后台的标准主题压缩包
 └── meridian-showcase/                 # 标准 Bubo 主题包源码目录
     ├── theme.json                     # 主题元数据与可视化配置 Schema（81 项配置）
     ├── preview.svg                    # 主题封面预览图（1200×750）
@@ -64,7 +64,7 @@ bubo-theme/
         │   ├── footer.html            # 多栏页脚（产品矩阵 / 开源工具 / 站内导航 / 备案）
         │   ├── banner.html            # 首屏等宽全幅产品滚动 Banner
         │   ├── search_modal.html      # 零后端搜索弹窗（读取 /search.json）
-        │   ├── home_vision.html       # 板块 2：我在做的事、远景、GitHub 与个人官网
+        │   ├── home_vision.html       # 板块 2：我在做的事、愿景、GitHub 与个人官网
         │   ├── home_projects.html     # 板块 3：项目封面矩阵（支持 CMS 联动 + 默认回退）
         │   ├── home_posts.html        # 板块 4：最新博客文章流
         │   ├── home_now.html          # 板块 5：此刻专注与生态指标
@@ -86,7 +86,7 @@ bubo-theme/
 ### 1. 上传并安装主题
 
 1. 登录 Bubo 管理后台：`https://bubo-admin.v5ai.xin/cms?tab=themes`。
-2. 点击 **上传主题**，选择 [dist/meridian-showcase-1.0.0.zip](./dist/meridian-showcase-1.0.0.zip)。
+2. 点击 **上传主题**，选择 [dist/meridian-showcase-1.0.2.zip](./dist/meridian-showcase-1.0.2.zip)。
 3. 上传时 Bubo 会自动校验 `theme.json`、SemVer 版本号及全部模板语法。
 
 ### 2. 上传各产品官网 Banner 图并调整顺序
@@ -95,9 +95,9 @@ bubo-theme/
 2. **调整 Banner 顺序与显隐**：展开 **「首屏滚动 Banner 排序」**，通过 `banner_slides` 拖拽手柄或 `↑ / ↓` 按钮调整 8 个产品的展示顺序，关闭开关即可隐藏某一项。
 3. **上传 Banner 图与修改文案**：展开 **「Banner 素材（1-4）」** 与 **「Banner 素材（5-8）」**，点击对应产品的 **选择图片** 直接从 CMS 媒体库上传或挑选宽屏图（建议 `1920×800` 及以上），并可修改标题、标签、简介与官网 URL。
 
-### 3. 修改个人远景、链接与板块顺序
+### 3. 修改个人愿景、链接与板块顺序
 
-- **我在做的事与远景**：在对应配置分组中修改主标题、导语、详细阐述、远景宣言、GitHub 地址、个人官网地址及 3 条核心工程理念。
+- **我在做的事与愿景**：在对应配置分组中修改主标题、导语、详细阐述、愿景宣言、GitHub 地址、个人官网地址及 3 条核心工程理念。
 - **首页板块排序**：在 **「首页板块与外观 → 首页板块顺序与显隐」** 中拖拽调整 `banner` / `vision` / `projects` / `posts` / `now` / `connect` 的顺序或单独隐藏。
 - **预览与发布**：保存配置后先点击 **预览** 查看草稿效果，确认无误点击 **应用并发布** 触发 SSG 构建。
 
@@ -183,6 +183,11 @@ Bubo 后台会根据 `theme.json` 中的 `settings_schema` 自动渲染分组配
 
 | 分组 | Key | 类型 | 默认值 / 说明 |
 | :--- | :--- | :--- | :--- |
+| **品牌标识（Logo / 名称 / 域名）** | `brand_logo` | `image` | 顶部 Logo 图片（留空回退至站点图标/头像或文字徽标） |
+| | `brand_logo_text` | `text` | `M`（无 Logo 图片时展示的默认文字徽标） |
+| | `logo_size` / `logo_radius` | `number` | `28` / `8`（px） |
+| | `brand_name` | `text` | 品牌/站点名称（留空自动回退至 `site.name`） |
+| | `brand_domain` | `text` | `v5ai.xin`（显示在名称右侧，留空则隐藏） |
 | **首页板块与外观** | `home_sections` | `sections` | `banner` → `vision` → `projects` → `posts` → `now` → `connect` |
 | | `color_mode` | `select` | `light` / `dark` / `auto` |
 | | `accent_color` | `color` | `#2563EB`（注入 `--accent`） |
@@ -190,7 +195,6 @@ Bubo 后台会根据 `theme.json` 中的 `settings_schema` 自动渲染分组配
 | | `banner_autoplay` | `boolean` | `true` |
 | | `banner_interval` | `number` | `5500`（2500–15000 ms） |
 | | `show_uptime_dot` | `boolean` | `true`（控制项目卡片在线状态绿点） |
-| | `logo_size` / `logo_radius` | `number` | `28` / `8`（px） |
 | | `custom_css` | `code` | 自定义覆盖 CSS |
 | **Banner 排序** | `banner_slides` | `sections` | 8 个产品 ID：`baize`, `heron`, `kingfisher`, `nudge`, `ai`, `v5md`, `v5notes`, `v5xs` |
 | **Banner 素材（×8）** | `banner_<id>_image` | `image` | 对应产品全幅 Banner 图（留空显示艺术画布） |
@@ -198,10 +202,9 @@ Bubo 后台会根据 `theme.json` 中的 `settings_schema` 自动渲染分组配
 | | `banner_<id>_badge` | `text` | 产品定位标签 |
 | | `banner_<id>_subtitle` | `textarea` | 产品简介 |
 | | `banner_<id>_url` | `text` | 产品官网地址 |
-| **我在做的事与远景** | `brand_domain` | `text` | `v5ai.xin` |
-| | `about_eyebrow` / `about_title` | `text` | 眉标与主标题 |
+| **我在做的事与愿景** | `about_eyebrow` / `about_title` | `text` | 眉标与主标题 |
 | | `about_lead` / `about_body` | `textarea` | 核心导语与详细阐述 |
-| | `vision_title` / `vision_statement` | `text` / `textarea` | 远景卡片标题与宣言 |
+| | `vision_title` / `vision_statement` | `text` / `textarea` | 愿景卡片标题与宣言 |
 | | `github_url` / `github_label` | `text` | GitHub 链接与展示文本 |
 | | `website_url` / `website_label` | `text` | 个人官网链接与展示文本 |
 | | `about_pillars` | `list` | 工程理念与路线图支柱数组 |

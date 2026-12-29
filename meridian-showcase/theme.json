@@ -1,13 +1,13 @@
 {
   "id": "meridian-showcase",
   "name": "Meridian Showcase · 子午展台",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "spec_version": 1,
   "author": {
     "name": "v5ai Studio",
     "url": "https://v5ai.xin"
   },
-  "description": "面向独立开发者与多产品矩阵的旗舰个人官网主题：首屏与屏幕等宽的全幅产品滚动 Banner（支持后台上传各官网 Banner 图并拖拽调整顺序）、我正在做的事与远景、项目封面矩阵、博客文章流与自定义扩展板块。",
+  "description": "面向独立开发者与多产品矩阵的旗舰个人官网主题：首屏与屏幕等宽的全幅产品滚动 Banner（支持后台上传各官网 Banner 图并拖拽调整顺序）、我正在做的事与愿景、项目封面矩阵、博客文章流与自定义扩展板块。",
   "style": "light",
   "accent": "#2563EB",
   "layout": "meridian-showcase",
@@ -22,6 +22,55 @@
   },
   "settings_schema": [
     {
+      "group": "品牌标识（Logo / 名称 / 域名）",
+      "fields": [
+        {
+          "key": "brand_logo",
+          "label": "顶部 Logo 图片",
+          "type": "image",
+          "default": "",
+          "help": "上传或填写顶部导航栏 Logo 图片；留空时依次回退至站点图标、作者头像或下方默认文字徽标。"
+        },
+        {
+          "key": "brand_logo_text",
+          "label": "默认文字徽标",
+          "type": "text",
+          "default": "M",
+          "help": "未设置 Logo 图片时显示在彩色方块中的简短文字（建议 1-2 个字符）。"
+        },
+        {
+          "key": "logo_size",
+          "label": "顶部 Logo 大小 (px)",
+          "type": "number",
+          "min": 20,
+          "max": 56,
+          "default": 28
+        },
+        {
+          "key": "logo_radius",
+          "label": "顶部 Logo 圆角 (px)",
+          "type": "number",
+          "min": 0,
+          "max": 28,
+          "default": 8
+        },
+        {
+          "key": "brand_name",
+          "label": "品牌 / 站点名称",
+          "type": "text",
+          "default": "",
+          "help": "显示在顶部导航栏、页脚及浏览器标题中；留空时自动使用站点名称。"
+        },
+        {
+          "key": "brand_domain",
+          "label": "品牌域名标识",
+          "type": "text",
+          "default": "v5ai.xin",
+          "help": "显示在名称右侧的域名徽章（如 v5ai.xin），留空则隐藏该徽章。"
+        }
+      ]
+    },
+    {
       "group": "首页板块与外观",
       "fields": [
         {
@@ -31,7 +80,7 @@
           "help": "拖拽或使用上下箭头调整首页各板块顺序，关闭开关可隐藏对应板块。",
           "default": [
             { "id": "banner", "label": "首屏等宽滚动 Banner", "enabled": true },
-            { "id": "vision", "label": "我在做的事与远景", "enabled": true },
+            { "id": "vision", "label": "我在做的事与愿景", "enabled": true },
             { "id": "projects", "label": "产品与项目矩阵", "enabled": true },
             { "id": "posts", "label": "最新博客文章", "enabled": true },
             { "id": "now", "label": "当前专注与生态概览", "enabled": true },
@@ -83,22 +132,6 @@
           "label": "显示产品在线状态绿点",
           "type": "boolean",
           "default": true
-        },
-        {
-          "key": "logo_size",
-          "label": "顶部 Logo 大小 (px)",
-          "type": "number",
-          "min": 20,
-          "max": 56,
-          "default": 28
-        },
-        {
-          "key": "logo_radius",
-          "label": "顶部 Logo 圆角 (px)",
-          "type": "number",
-          "min": 0,
-          "max": 28,
-          "default": 8
         },
         {
           "key": "custom_css",
@@ -389,14 +422,8 @@
       ]
     },
     {
-      "group": "我在做的事与远景",
+      "group": "我在做的事与愿景",
       "fields": [
-        {
-          "key": "brand_domain",
-          "label": "品牌域名标识",
-          "type": "text",
-          "default": "v5ai.xin"
-        },
         {
           "key": "about_eyebrow",
           "label": "板块眉标",
@@ -423,13 +450,13 @@
         },
         {
           "key": "vision_title",
-          "label": "远景卡片标题",
+          "label": "愿景卡片标题",
           "type": "text",
-          "default": "我的远景"
+          "default": "我的愿景"
         },
         {
           "key": "vision_statement",
-          "label": "远景宣言",
+          "label": "愿景宣言",
           "type": "textarea",
           "default": "打造一个人人可私有部署、可组合演进的个人与小团队智能软件生态——让 AI 能力像水电一样安静可靠地融入写作、开发与日常决策。"
         },
