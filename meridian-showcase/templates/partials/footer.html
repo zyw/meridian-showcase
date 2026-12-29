@@ -1,0 +1,64 @@
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="foot-brand__title">
+        <span>{{ site.name | default(value='平常心') }}</span>
+        {% if theme.config.brand_domain %}
+          <span class="foot-brand__domain">{{ theme.config.brand_domain }}</span>
+        {% endif %}
+      </div>
+      {% if theme.config.footer_tagline %}
+        <p class="foot-brand__tagline">{{ theme.config.footer_tagline }}</p>
+      {% endif %}
+      <div class="foot-links-row">
+        {% if theme.config.github_url %}
+          <a href="{{ theme.config.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {% endif %}
+        {% if theme.config.website_url %}
+          <a href="{{ theme.config.website_url }}" target="_blank" rel="noopener noreferrer">{{ theme.config.website_label | default(value='个人官网') }}</a>
+        {% endif %}
+        <a href="/rss.xml">RSS</a>
+        <a href="/atom.xml">Atom</a>
+      </div>
+    </div>
+
+    <div class="foot-col">
+      <h3 class="foot-col__title">产品矩阵</h3>
+      <ul class="foot-list">
+        <li><a href="{{ theme.config.banner_baize_url | default(value='https://baize.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">白泽 Baize</a></li>
+        <li><a href="{{ theme.config.banner_heron_url | default(value='https://heron.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">苍鹭 Heron</a></li>
+        <li><a href="{{ theme.config.banner_kingfisher_url | default(value='https://kingfisher.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">翠鸟 Kingfisher</a></li>
+        <li><a href="{{ theme.config.banner_nudge_url | default(value='https://nudge.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">轻推 Nudge</a></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h3 class="foot-col__title">开源与工具</h3>
+      <ul class="foot-list">
+        <li><a href="{{ theme.config.banner_ai_url | default(value='https://ai.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5ai-nb</a></li>
+        <li><a href="{{ theme.config.banner_v5md_url | default(value='https://v5md.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5md</a></li>
+        <li><a href="{{ theme.config.banner_v5notes_url | default(value='https://v5notes.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">V5notes</a></li>
+        <li><a href="{{ theme.config.banner_v5xs_url | default(value='https://v5xs.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5xs</a></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h3 class="foot-col__title">站内导航</h3>
+      <ul class="foot-list">
+        <li><a href="/#vision">{{ t(key='nav.vision') }}</a></li>
+        <li><a href="/projects/">{{ t(key='nav.projects') }}</a></li>
+        <li><a href="/posts/">{{ t(key='nav.posts') }}</a></li>
+        {% for pg in pages %}
+          <li><a href="{{ pg.url }}">{{ pg.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span>© {{ site.name | default(value='v5ai.xin') }} · Powered by Bubo CMS &amp; Meridian Showcase</span>
+    {% if theme.config.icp_number %}
+      <span class="foot-icp">{{ theme.config.icp_number }}</span>
+    {% endif %}
+  </div>
+</footer>

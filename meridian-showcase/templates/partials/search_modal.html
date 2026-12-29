@@ -1,0 +1,21 @@
+<div class="search-modal" id="ms-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="search-modal__backdrop" data-search-close></div>
+  <div class="search-modal__panel">
+    <div class="search-modal__bar">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input
+        type="search"
+        id="ms-search-input"
+        placeholder="{{ t(key='search.placeholder') }}"
+        autocomplete="off"
+      />
+      <button type="button" class="search-modal__esc" data-search-close>ESC</button>
+    </div>
+    <div class="search-modal__results" id="ms-search-results">
+      <p class="search-modal__hint">{{ t(key='search.hint') }}</p>
+    </div>
+  </div>
+</div>

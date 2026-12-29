@@ -1,0 +1,134 @@
+{
+  "site": {
+    "site_key": "v5ai_website",
+    "name": "平常心",
+    "description": "独立开发者 · AI 运行时与原生效率工具创作者",
+    "icon_url": "",
+    "primary_url": "http://127.0.0.1:4173",
+    "lang": "zh-CN",
+    "feedback_enabled": true,
+    "analytics_enabled": false,
+    "navigation": [
+      { "label": "远景", "url": "/#vision" },
+      { "label": "项目", "url": "/projects/" },
+      { "label": "文章", "url": "/posts/" },
+      { "label": "关于", "url": "/pages/about/" },
+      { "label": "GitHub", "url": "https://github.com/zyw" }
+    ]
+  },
+  "profile": {
+    "display_name": "平常心",
+    "avatar_url": "",
+    "title": "独立开发者 / 架构师",
+    "bio": "专注打磨轻量、克制、可私有部署的 AI 智能体运行时与原生开发者工具。",
+    "socials": [
+      { "name": "Bubo CMS", "url": "https://bubo-admin.v5ai.xin" }
+    ]
+  },
+  "theme_overrides": {},
+  "projects": [],
+  "posts": [
+    {
+      "title": "从零设计 Bubo CMS 可插拔主题系统：安全沙箱与毫秒级静态生成",
+      "slug": "bubo-cms-theme-architecture",
+      "summary": "分享我们在 Rust 中实现声明式 Tera 风格模板引擎、可视化 settings_schema 表单与原子软链发布的设计取舍。",
+      "cover_url": "",
+      "category": "架构设计",
+      "tags": ["Rust", "Bubo", "CMS", "SSG"],
+      "reading_minutes": 7,
+      "published_at": "2026-12-20T10:00:00+08:00",
+      "content_html": "<h2 id=\"why\">为什么要做声明式主题系统</h2><p>第三方主题最大的安全隐患来自服务端脚本执行。雕鸮（Bubo）底层采用纯 Rust 模板沙箱，毫秒级完成全站静态 HTML 构建，再通过原子软链实现零停机切换。</p><h2 id=\"schema\">可视化配置 Schema</h2><p>通过 <code>theme.json</code> 声明 <code>sections</code>、<code>image</code>、<code>color</code> 等字段，管理后台即可自动渲染拖拽排序和媒体库选图表单，实现真正的零代码换肤。</p><blockquote><p>少一层外壳，多一行留白——工具应当把注意力还给内容本身。</p></blockquote><h2 id=\"next\">下一步演进</h2><p>结合 <code>@v5ai/bubo-deploy</code> 与本地预览工作流，主题开发与发布已经可以做到一条命令闭环。</p>",
+      "toc": [
+        { "id": "why", "text": "为什么要做声明式主题系统", "level": 2 },
+        { "id": "schema", "text": "可视化配置 Schema", "level": 2 },
+        { "id": "next", "text": "下一步演进", "level": 2 }
+      ]
+    },
+    {
+      "title": "白泽 Baize：如何用 NARP v2 gRPC 双向流打通多语言 Agent 运行时",
+      "slug": "baize-narp-v2-agent-runtime",
+      "summary": "AI 应用真正的门槛不在提示词，而在上线后的稳定性与跨端协同。本文拆解白泽统一控制面的通信协议与观测实践。",
+      "cover_url": "",
+      "category": "AI 工程",
+      "tags": ["Agent", "gRPC", "Java", "Baize"],
+      "reading_minutes": 9,
+      "published_at": "2026-12-12T15:30:00+08:00",
+      "content_html": "<h2 id=\"problem\">多语言智能体的协同难题</h2><p>业务系统多为 Java / Go，算法与脚本常驻 Python，桌面客户端又是 Swift / Rust / TypeScript。白泽通过统一的 NARP v2 协议让各端以标准双向流接入同一控制面。</p><h2 id=\"observability\">全链路可观测性</h2><p>每一次工具调用、流式输出与人工审批节点都带有可追溯事件 ID，方便在生产环境快速定位异常。</p>",
+      "toc": [
+        { "id": "problem", "text": "多语言智能体的协同难题", "level": 2 },
+        { "id": "observability", "text": "全链路可观测性", "level": 2 }
+      ]
+    },
+    {
+      "title": "v5md 设计手记：以纯 Markdown 字符串作为唯一数据源的编辑器",
+      "slug": "v5md-single-source-of-truth",
+      "summary": "不引入私有 JSON AST，不绑定框架：聊聊 v5md 如何在保持标准 Markdown 纯净的同时提供所见即所得的流畅手感。",
+      "cover_url": "",
+      "category": "前端与工具",
+      "tags": ["Markdown", "TypeScript", "v5md"],
+      "reading_minutes": 6,
+      "published_at": "2026-11-28T09:15:00+08:00",
+      "content_html": "<h2 id=\"core\">单一数据源原则</h2><p>所有输入、粘贴和工具栏操作都直接作用于纯 Markdown 字符串，光标所在块才显现语法标记，离开后只保留整洁排版。</p><pre><code>npm install @v5md/view</code></pre>",
+      "toc": [
+        { "id": "core", "text": "单一数据源原则", "level": 2 }
+      ]
+    },
+    {
+      "title": "用 SwiftUI + AppKit 打造 v5xs：在 macOS 菜单栏养一只会奔跑的系统监控小动物",
+      "slug": "v5xs-macos-menubar-monitor",
+      "summary": "记录 v5xs 在低 CPU 占用、CoreAudio 隐私状态检测与应用深度清理上的工程细节。",
+      "cover_url": "",
+      "category": "原生开发",
+      "tags": ["macOS", "SwiftUI", "v5xs"],
+      "reading_minutes": 5,
+      "published_at": "2026-11-15T20:00:00+08:00",
+      "content_html": "<h2 id=\"menubar\">克制的常驻体验</h2><p>菜单栏工具应该足够轻：系统越忙它跑得越快，不打扰视线，却能一眼感知机器负载。</p>",
+      "toc": [
+        { "id": "menubar", "text": "克制的常驻体验", "level": 2 }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "title": "关于我",
+      "slug": "about",
+      "summary": "关于平常心与 v5ai 独立产品矩阵。",
+      "cover_url": "",
+      "category": "",
+      "tags": [],
+      "content_html": "<h2 id=\"hello\">你好，我是平常心</h2><p>长期关注 AI 智能体工程、服务端架构与原生桌面/移动效率工具，正在持续维护白泽 Baize、苍鹭 Heron、翠鸟 Kingfisher、轻推 Nudge、v5ai-nb、v5md、V5notes、v5xs 与雕鸮 Bubo 等系列项目。</p><h2 id=\"contact\">联系方式</h2><p>欢迎在 <a href=\"https://github.com/zyw\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> 上提 Issue 或交流想法。</p>",
+      "toc": [
+        { "id": "hello", "text": "你好，我是平常心", "level": 2 },
+        { "id": "contact", "text": "联系方式", "level": 2 }
+      ]
+    }
+  ],
+  "collections": {
+    "friends": [
+      {
+        "title": "v5ai 主站",
+        "summary": "平常心的技术博客与独立产品主页",
+        "cover_url": "",
+        "extra_data": { "url": "https://v5ai.xin" }
+      },
+      {
+        "title": "白泽 Baize",
+        "summary": "多语言 Agent 运行时平台",
+        "cover_url": "",
+        "extra_data": { "url": "https://baize.v5ai.xin" }
+      },
+      {
+        "title": "苍鹭 Heron",
+        "summary": "Agent Skill 单一真实源管理",
+        "cover_url": "",
+        "extra_data": { "url": "https://heron.v5ai.xin" }
+      },
+      {
+        "title": "v5md 官网",
+        "summary": "所见即所得 Markdown 编辑器",
+        "cover_url": "",
+        "extra_data": { "url": "https://v5md.v5ai.xin" }
+      }
+    ]
+  }
+}

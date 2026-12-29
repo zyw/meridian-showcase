@@ -1,0 +1,82 @@
+{% extends "layouts/base.html" %}
+{% block body_class %}page-post{% endblock %}
+{% block title %}{{ post.title }} - {{ site.name }}{% endblock %}
+{% block content %}
+  <div class="read-progress" id="ms-read-progress" aria-hidden="true"></div>
+
+  <article class="article-shell">
+    <div class="wrap article-wrap">
+      <header class="article-head">
+        <div class="article-meta">
+          <time datetime="{{ post.published_at }}">{{ post.published_at | date(format="%Y-%m-%d") }}</time>
+          {% if post.category %}
+            <span class="meta-sep">·</span>
+            <span class="post-cat">{{ post.category }}</span>
+          {% endif %}
+          <span class="meta-sep">·</span>
+          <span>{{ post.reading_minutes }} {{ t(key='posts.min_read') }}</span>
+        </div>
+        <h1 class="article-title">{{ post.title }}</h1>
+        {% if post.summary %}
+          <p class="article-summary">{{ post.summary }}</p>
+        {% endif %}
+        {% if post.tags %}
+          <div class="article-tags">
+            {% for tg in post.tags %}
+              <span class="tag-pill">#{{ tg }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% if post.cover_url %}
+          <figure class="article-cover">
+            <img src="{{ post.cover_url }}" alt="{{ post.title }}" data-zoomable data-caption="{{ post.title }}" />
+          </figure>
+        {% endif %}
+      </header>
+
+      <div class="article-layout {% if not post.toc %}article-layout--single{% endif %}">
+        <div class="prose">
+          {{ post.content_html | safe }}
+        </div>
+
+        {% if post.toc %}
+          <aside class="article-toc" aria-label="{{ t(key='posts.toc') }}">
+            <div class="toc-box">
+              <div class="toc-box__title">{{ t(key='posts.toc') }}</div>
+              <nav class="toc-list">
+                {% for h in post.toc %}
+                  <a class="toc-item toc-item--l{{ h.level | default(value=2) }}" href="#{{ h.id }}">{{ h.text }}</a>
+                {% endfor %}
+              </nav>
+            </div>
+          </aside>
+        {% endif %}
+      </div>
+
+      {% if post.prev_post or post.next_post %}
+        <nav class="article-pager" aria-label="相邻文章">
+          {% if post.prev_post %}
+            <a class="pager-card" href="{{ post.prev_post.url }}">
+              <span class="pager-card__label">← {{ t(key='posts.prev') }}</span>
+              <span class="pager-card__title">{{ post.prev_post.title }}</span>
+            </a>
+          {% else %}
+            <div></div>
+          {% endif %}
+          {% if post.next_post %}
+            <a class="pager-card pager-card--right" href="{{ post.next_post.url }}">
+              <span class="pager-card__label">{{ t(key='posts.next') }} →</span>
+              <span class="pager-card__title">{{ post.next_post.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+
+      {% if site.feedback_enabled %}
+        <section class="article-feedback">
+          {{ bubo.feedback_widget | safe }}
+        </section>
+      {% endif %}
+    </div>
+  </article>
+{% endblock %}

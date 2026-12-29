@@ -1,0 +1,612 @@
+{
+  "id": "meridian-showcase",
+  "name": "Meridian Showcase · 子午展台",
+  "version": "1.0.0",
+  "spec_version": 1,
+  "author": {
+    "name": "v5ai Studio",
+    "url": "https://v5ai.xin"
+  },
+  "description": "面向独立开发者与多产品矩阵的旗舰个人官网主题：首屏与屏幕等宽的全幅产品滚动 Banner（支持后台上传各官网 Banner 图并拖拽调整顺序）、我正在做的事与远景、项目封面矩阵、博客文章流与自定义扩展板块。",
+  "style": "light",
+  "accent": "#2563EB",
+  "layout": "meridian-showcase",
+  "tags": ["personal", "portfolio", "carousel", "showcase", "products", "blog"],
+  "preview": "preview.svg",
+  "supports": {
+    "posts": true,
+    "pages": true,
+    "projects": true,
+    "collections": ["friends", "faq"],
+    "feedback_widget": true
+  },
+  "settings_schema": [
+    {
+      "group": "首页板块与外观",
+      "fields": [
+        {
+          "key": "home_sections",
+          "label": "首页板块顺序与显隐",
+          "type": "sections",
+          "help": "拖拽或使用上下箭头调整首页各板块顺序，关闭开关可隐藏对应板块。",
+          "default": [
+            { "id": "banner", "label": "首屏等宽滚动 Banner", "enabled": true },
+            { "id": "vision", "label": "我在做的事与远景", "enabled": true },
+            { "id": "projects", "label": "产品与项目矩阵", "enabled": true },
+            { "id": "posts", "label": "最新博客文章", "enabled": true },
+            { "id": "now", "label": "当前专注与生态概览", "enabled": true },
+            { "id": "connect", "label": "友链与交流共创", "enabled": true }
+          ]
+        },
+        {
+          "key": "color_mode",
+          "label": "默认色彩模式",
+          "type": "select",
+          "default": "light",
+          "options": [
+            { "label": "澄明浅色（默认）", "value": "light" },
+            { "label": "深邃曜石", "value": "dark" },
+            { "label": "跟随系统", "value": "auto" }
+          ]
+        },
+        {
+          "key": "accent_color",
+          "label": "主题强调色",
+          "type": "color",
+          "default": "#2563EB"
+        },
+        {
+          "key": "banner_height",
+          "label": "首屏 Banner 高度 (px)",
+          "type": "number",
+          "min": 420,
+          "max": 860,
+          "default": 620,
+          "help": "桌面端首屏等宽滚动 Banner 的高度（移动端自动适配）"
+        },
+        {
+          "key": "banner_autoplay",
+          "label": "首屏 Banner 自动轮播",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "banner_interval",
+          "label": "轮播切换间隔 (ms)",
+          "type": "number",
+          "min": 2500,
+          "max": 15000,
+          "default": 5500
+        },
+        {
+          "key": "show_uptime_dot",
+          "label": "显示产品在线状态绿点",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "logo_size",
+          "label": "顶部 Logo 大小 (px)",
+          "type": "number",
+          "min": 20,
+          "max": 56,
+          "default": 28
+        },
+        {
+          "key": "logo_radius",
+          "label": "顶部 Logo 圆角 (px)",
+          "type": "number",
+          "min": 0,
+          "max": 28,
+          "default": 8
+        },
+        {
+          "key": "custom_css",
+          "label": "自定义 CSS",
+          "type": "code",
+          "default": "",
+          "help": "直接覆盖主题默认样式，保存后点击「预览」或「发布」即生效。"
+        }
+      ]
+    },
+    {
+      "group": "首屏滚动 Banner 排序",
+      "fields": [
+        {
+          "key": "banner_slides",
+          "label": "产品官网 Banner 顺序与显隐",
+          "type": "sections",
+          "help": "拖拽或点击上下箭头即可调整 8 个产品官网在首屏全幅 Banner 中的展示顺序，也可单独隐藏某一项。",
+          "default": [
+            { "id": "baize", "label": "白泽 Baize · baize.v5ai.xin", "enabled": true },
+            { "id": "heron", "label": "苍鹭 Heron · heron.v5ai.xin", "enabled": true },
+            { "id": "kingfisher", "label": "翠鸟 Kingfisher · kingfisher.v5ai.xin", "enabled": true },
+            { "id": "nudge", "label": "轻推 Nudge · nudge.v5ai.xin", "enabled": true },
+            { "id": "ai", "label": "v5ai-nb · ai.v5ai.xin", "enabled": true },
+            { "id": "v5md", "label": "v5md · v5md.v5ai.xin", "enabled": true },
+            { "id": "v5notes", "label": "V5notes · v5notes.v5ai.xin", "enabled": true },
+            { "id": "v5xs", "label": "v5xs · v5xs.v5ai.xin", "enabled": true }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Banner 素材（1-4：Baize / Heron / Kingfisher / Nudge）",
+      "fields": [
+        {
+          "key": "banner_baize_image",
+          "label": "1. 白泽 Baize Banner 图",
+          "type": "image",
+          "default": "",
+          "help": "建议 1920×800 以上宽屏图；留空时展示主题内置高清产品视觉画布"
+        },
+        {
+          "key": "banner_baize_title",
+          "label": "1. 白泽 Baize 标题",
+          "type": "text",
+          "default": "白泽 · Baize"
+        },
+        {
+          "key": "banner_baize_badge",
+          "label": "1. 白泽 Baize 标签",
+          "type": "text",
+          "default": "多语言 Agent 运行时平台"
+        },
+        {
+          "key": "banner_baize_subtitle",
+          "label": "1. 白泽 Baize 简介",
+          "type": "textarea",
+          "default": "统一 Java 控制面，通过 NARP v2 gRPC 双向流连接云端、业务系统与多端客户端，让智能体真正稳定融入核心业务。"
+        },
+        {
+          "key": "banner_baize_url",
+          "label": "1. 白泽 Baize 官网地址",
+          "type": "text",
+          "default": "https://baize.v5ai.xin"
+        },
+        {
+          "key": "banner_heron_image",
+          "label": "2. 苍鹭 Heron Banner 图",
+          "type": "image",
+          "default": "",
+          "help": "建议 1920×800 以上宽屏图；留空时展示主题内置高清产品视觉画布"
+        },
+        {
+          "key": "banner_heron_title",
+          "label": "2. 苍鹭 Heron 标题",
+          "type": "text",
+          "default": "苍鹭 · Heron"
+        },
+        {
+          "key": "banner_heron_badge",
+          "label": "2. 苍鹭 Heron 标签",
+          "type": "text",
+          "default": "Agent Skill 资产管理"
+        },
+        {
+          "key": "banner_heron_subtitle",
+          "label": "2. 苍鹭 Heron 简介",
+          "type": "textarea",
+          "default": "把散落在各处的 Agent Skill 收拢成一份受版本管理的单一真实源，按需分发，让多工具升级变成一条命令。"
+        },
+        {
+          "key": "banner_heron_url",
+          "label": "2. 苍鹭 Heron 官网地址",
+          "type": "text",
+          "default": "https://heron.v5ai.xin"
+        },
+        {
+          "key": "banner_kingfisher_image",
+          "label": "3. 翠鸟 Kingfisher Banner 图",
+          "type": "image",
+          "default": "",
+          "help": "建议 1920×800 以上宽屏图；留空时展示主题内置高清产品视觉画布"
+        },
+        {
+          "key": "banner_kingfisher_title",
+          "label": "3. 翠鸟 Kingfisher 标题",
+          "type": "text",
+          "default": "翠鸟 · Kingfisher"
+        },
+        {
+          "key": "banner_kingfisher_badge",
+          "label": "3. 翠鸟 Kingfisher 标签",
+          "type": "text",
+          "default": "跨平台原生桌面套件"
+        },
+        {
+          "key": "banner_kingfisher_subtitle",
+          "label": "3. 翠鸟 Kingfisher 简介",
+          "type": "textarea",
+          "default": "面向 macOS 与 Windows 的原生桌面效率客户端，融合云端同步、AI 网关与流畅交互，专注安静克制的日常工作流。"
+        },
+        {
+          "key": "banner_kingfisher_url",
+          "label": "3. 翠鸟 Kingfisher 官网地址",
+          "type": "text",
+          "default": "https://kingfisher.v5ai.xin"
+        },
+        {
+          "key": "banner_nudge_image",
+          "label": "4. 轻推 Nudge Banner 图",
+          "type": "image",
+          "default": "",
+          "help": "建议 1920×800 以上宽屏图；留空时展示主题内置高清产品视觉画布"
+        },
+        {
+          "key": "banner_nudge_title",
+          "label": "4. 轻推 Nudge 标题",
+          "type": "text",
+          "default": "轻推 · Nudge"
+        },
+        {
+          "key": "banner_nudge_badge",
+          "label": "4. 轻推 Nudge 标签",
+          "type": "text",
+          "default": "原生轻量提醒应用"
+        },
+        {
+          "key": "banner_nudge_subtitle",
+          "label": "4. 轻推 Nudge 简介",
+          "type": "textarea",
+          "default": "在合适的时间，轻轻推你一下。Android 原生 Java 与 iOS 原生 SwiftUI 打造，离线可靠、零打扰的随身提醒助手。"
+        },
+        {
+          "key": "banner_nudge_url",
+          "label": "4. 轻推 Nudge 官网地址",
+          "type": "text",
+          "default": "https://nudge.v5ai.xin"
+        }
+      ]
+    },
+    {
+      "group": "Banner 素材（5-8：v5ai-nb / v5md / V5notes / v5xs）",
+      "fields": [
+        {
+          "key": "banner_ai_image",
+          "label": "5. v5ai-nb Banner 图",
+          "type": "image",
+          "default": "",
+          "help": "建议 1920×800 以上宽屏图；留空时展示主题内置高清产品视觉画布"
+        },
+        {
+          "key": "banner_ai_title",
+          "label": "5. v5ai-nb 标题",
+          "type": "text",
+          "default": "v5ai-nb · AI 平台"
+        },
+        {
+          "key": "banner_ai_badge",
+          "label": "5. v5ai-nb 标签",
+          "type": "text",
+          "default": "开源 AI 应用平台"
+        },
+        {
+          "key": "banner_ai_subtitle",
+          "label": "5. v5ai-nb 简介",
+          "type": "textarea",
+          "default": "基于 JDK 21、Spring Boot 4 与 AgentScope Java 2.0 构建，统一编排模型、Agent、RAG 知识库、MCP 工具与运行观测。"
+        },
+        {
+          "key": "banner_ai_url",
+          "label": "5. v5ai-nb 官网地址",
+          "type": "text",
+          "default": "https://ai.v5ai.xin"
+        },
+        {
+          "key": "banner_v5md_image",
+          "label": "6. v5md Banner 图",
+          "type": "image",
+          "default": "",
+          "help": "建议 1920×800 以上宽屏图；留空时展示主题内置高清产品视觉画布"
+        },
+        {
+          "key": "banner_v5md_title",
+          "label": "6. v5md 标题",
+          "type": "text",
+          "default": "v5md · 编辑器"
+        },
+        {
+          "key": "banner_v5md_badge",
+          "label": "6. v5md 标签",
+          "type": "text",
+          "default": "所见即所得 Markdown"
+        },
+        {
+          "key": "banner_v5md_subtitle",
+          "label": "6. v5md 简介",
+          "type": "textarea",
+          "default": "以纯 Markdown 字符串为唯一数据源的无框架所见即所得编辑器，轻松嵌入 Vue 3、React 与原生 DOM，支持图表与思维导图插件。"
+        },
+        {
+          "key": "banner_v5md_url",
+          "label": "6. v5md 官网地址",
+          "type": "text",
+          "default": "https://v5md.v5ai.xin"
+        },
+        {
+          "key": "banner_v5notes_image",
+          "label": "7. V5notes Banner 图",
+          "type": "image",
+          "default": "",
+          "help": "建议 1920×800 以上宽屏图；留空时展示主题内置高清产品视觉画布"
+        },
+        {
+          "key": "banner_v5notes_title",
+          "label": "7. V5notes 标题",
+          "type": "text",
+          "default": "V5notes · 云笔记"
+        },
+        {
+          "key": "banner_v5notes_badge",
+          "label": "7. V5notes 标签",
+          "type": "text",
+          "default": "私有部署 Markdown 笔记"
+        },
+        {
+          "key": "banner_v5notes_subtitle",
+          "label": "7. V5notes 简介",
+          "type": "textarea",
+          "default": "自主掌控数据的私有化 Markdown 云笔记系统，支持多端实时同步、原生桌面写作客户端与轻量化知识归档。"
+        },
+        {
+          "key": "banner_v5notes_url",
+          "label": "7. V5notes 官网地址",
+          "type": "text",
+          "default": "https://v5notes.v5ai.xin"
+        },
+        {
+          "key": "banner_v5xs_image",
+          "label": "8. v5xs Banner 图",
+          "type": "image",
+          "default": "",
+          "help": "建议 1920×800 以上宽屏图；留空时展示主题内置高清产品视觉画布"
+        },
+        {
+          "key": "banner_v5xs_title",
+          "label": "8. v5xs 标题",
+          "type": "text",
+          "default": "v5xs for macOS"
+        },
+        {
+          "key": "banner_v5xs_badge",
+          "label": "8. v5xs 标签",
+          "type": "text",
+          "default": "macOS 菜单栏系统监控"
+        },
+        {
+          "key": "banner_v5xs_subtitle",
+          "label": "8. v5xs 简介",
+          "type": "textarea",
+          "default": "用 SwiftUI + AppKit 在菜单栏养一只跑得越快越忙的小动物，实时掌握 CPU/GPU/内存/网络/隐私状态，顺带深度清理应用。"
+        },
+        {
+          "key": "banner_v5xs_url",
+          "label": "8. v5xs 官网地址",
+          "type": "text",
+          "default": "https://v5xs.v5ai.xin"
+        }
+      ]
+    },
+    {
+      "group": "我在做的事与远景",
+      "fields": [
+        {
+          "key": "brand_domain",
+          "label": "品牌域名标识",
+          "type": "text",
+          "default": "v5ai.xin"
+        },
+        {
+          "key": "about_eyebrow",
+          "label": "板块眉标",
+          "type": "text",
+          "default": "MISSION & VISION"
+        },
+        {
+          "key": "about_title",
+          "label": "板块主标题",
+          "type": "text",
+          "default": "把想法做成能长期运行的软件"
+        },
+        {
+          "key": "about_lead",
+          "label": "我在做的事（核心导语）",
+          "type": "textarea",
+          "default": "过去几年，我一直在独立构建一套互相关联的 AI 运行时、开发者基础设施与原生效率工具：从多语言智能体控制面到菜单栏小工具，每一款都源于真实工作流里的痛点。"
+        },
+        {
+          "key": "about_body",
+          "label": "我在做的事（详细阐述）",
+          "type": "textarea",
+          "default": "我相信好软件应当克制、透明、数据自主可控——从一个单一事实来源推导出配置、运行时与界面，少一层胶水代码，多一份长久打磨的手感。"
+        },
+        {
+          "key": "vision_title",
+          "label": "远景卡片标题",
+          "type": "text",
+          "default": "我的远景"
+        },
+        {
+          "key": "vision_statement",
+          "label": "远景宣言",
+          "type": "textarea",
+          "default": "打造一个人人可私有部署、可组合演进的个人与小团队智能软件生态——让 AI 能力像水电一样安静可靠地融入写作、开发与日常决策。"
+        },
+        {
+          "key": "github_url",
+          "label": "GitHub 主页地址",
+          "type": "text",
+          "default": "https://github.com/zyw"
+        },
+        {
+          "key": "github_label",
+          "label": "GitHub 展示文字",
+          "type": "text",
+          "default": "github.com/zyw"
+        },
+        {
+          "key": "website_url",
+          "label": "个人官网地址",
+          "type": "text",
+          "default": "https://v5ai.xin"
+        },
+        {
+          "key": "website_label",
+          "label": "个人官网展示文字",
+          "type": "text",
+          "default": "v5ai.xin"
+        },
+        {
+          "key": "about_pillars",
+          "label": "工程理念与路线图支柱",
+          "type": "list",
+          "default": [
+            {
+              "label": "单一事实源",
+              "value": "配置、Skill、Markdown 内容与站点状态统一沉淀，避免多端漂移与重复运维。"
+            },
+            {
+              "label": "原生与本地优先",
+              "value": "用 Rust、SwiftUI、原生移动与轻量 Web 构建低延迟、可离线、数据归己的软件。"
+            },
+            {
+              "label": "可观测的智能体",
+              "value": "AI 应用真正的门槛不在提示词，而在上线之后的稳定性、权限边界与全链路追踪。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "项目矩阵与博客文章",
+      "fields": [
+        {
+          "key": "projects_eyebrow",
+          "label": "项目区眉标",
+          "type": "text",
+          "default": "PRODUCTS & OPEN SOURCE"
+        },
+        {
+          "key": "projects_title",
+          "label": "项目区标题",
+          "type": "text",
+          "default": "产品与项目矩阵"
+        },
+        {
+          "key": "projects_subtitle",
+          "label": "项目区副标题",
+          "type": "text",
+          "default": "涵盖 AI 智能体运行时、桌面效率工具、Markdown 生态与多站点运维平台。"
+        },
+        {
+          "key": "project_columns",
+          "label": "项目卡片每行列数",
+          "type": "select",
+          "default": "3",
+          "options": [
+            { "label": "2 列（大图展示）", "value": "2" },
+            { "label": "3 列（均衡网格）", "value": "3" },
+            { "label": "4 列（紧凑矩阵）", "value": "4" }
+          ]
+        },
+        {
+          "key": "show_default_projects_fallback",
+          "label": "CMS 无项目时展示默认 8 产品",
+          "type": "boolean",
+          "default": true,
+          "help": "当 CMS 作品集尚未录入数据时，自动复用上方 8 个产品的封面、简介与官网链接填充项目区。"
+        },
+        {
+          "key": "posts_eyebrow",
+          "label": "文章区眉标",
+          "type": "text",
+          "default": "WRITING & ENGINEERING NOTES"
+        },
+        {
+          "key": "posts_title",
+          "label": "文章区标题",
+          "type": "text",
+          "default": "最新博客文章"
+        },
+        {
+          "key": "posts_subtitle",
+          "label": "文章区副标题",
+          "type": "text",
+          "default": "记录架构思考、AI 工程实践、独立开发复盘与系统底层笔记。"
+        },
+        {
+          "key": "posts_home_limit",
+          "label": "首页展示文章篇数",
+          "type": "number",
+          "min": 3,
+          "max": 20,
+          "default": 6
+        }
+      ]
+    },
+    {
+      "group": "扩展板块与页脚",
+      "fields": [
+        {
+          "key": "now_eyebrow",
+          "label": "Now 板块眉标",
+          "type": "text",
+          "default": "NOW & ECOSYSTEM"
+        },
+        {
+          "key": "now_title",
+          "label": "Now 板块标题",
+          "type": "text",
+          "default": "此刻专注与产品生态"
+        },
+        {
+          "key": "now_status",
+          "label": "当前状态说明",
+          "type": "textarea",
+          "default": "正在持续打磨 Bubo 多站点 CMS 生态、白泽 Agent 运行时与跨平台桌面工具矩阵，欢迎通过 GitHub 或博客交流。"
+        },
+        {
+          "key": "now_metrics",
+          "label": "生态数据指标卡片",
+          "type": "list",
+          "default": [
+            { "label": "8+ 独立产品", "value": "覆盖 AI 运行时、桌面端、移动端与编辑生态" },
+            { "label": "全栈技术谱系", "value": "Rust · Java 21 · SwiftUI · TypeScript · React" },
+            { "label": "开放与可私有化", "value": "拒绝厂商锁定，数据与部署完全掌握在自己手中" }
+          ]
+        },
+        {
+          "key": "cta_title",
+          "label": "底部交流区标题",
+          "type": "text",
+          "default": "一起交流技术、产品与独立开发"
+        },
+        {
+          "key": "cta_subtitle",
+          "label": "底部交流区副标题",
+          "type": "textarea",
+          "default": "无论你对上述某款产品有建议、想探讨 AI Agent 架构，还是交换友链，都欢迎随时联系。"
+        },
+        {
+          "key": "contact_email",
+          "label": "联系邮箱（可选）",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "footer_tagline",
+          "label": "页脚签名",
+          "type": "text",
+          "default": "平常心 · 独立开发者 · AI 应用与原生工具创作者"
+        },
+        {
+          "key": "icp_number",
+          "label": "页脚备案号（可选）",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    }
+  ]
+}

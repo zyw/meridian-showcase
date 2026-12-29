@@ -1,0 +1,46 @@
+<section id="connect" class="section section--connect">
+  <div class="wrap">
+    {% if collections.friends %}
+      <div class="friends-block">
+        <div class="sec-head sec-head--compact">
+          <h2 class="section-title section-title--sm">{{ t(key='connect.friends') }}</h2>
+        </div>
+        <div class="friends-grid">
+          {% for f in collections.friends %}
+            <a class="friend-card" href="{{ f.extra_data.url | default(value='#') }}" target="_blank" rel="noopener noreferrer">
+              {% if f.cover_url %}
+                <img class="friend-card__avatar" src="{{ f.cover_url }}" alt="{{ f.title }}" loading="lazy" />
+              {% endif %}
+              <div class="friend-card__info">
+                <div class="friend-card__name">{{ f.title }}</div>
+                {% if f.summary %}
+                  <div class="friend-card__desc">{{ f.summary }}</div>
+                {% endif %}
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="cta-band">
+      <div class="cta-band__text">
+        <h2>{{ theme.config.cta_title | default(value='一起交流技术、产品与独立开发') }}</h2>
+        {% if theme.config.cta_subtitle %}
+          <p>{{ theme.config.cta_subtitle }}</p>
+        {% endif %}
+      </div>
+      <div class="cta-band__actions">
+        {% if theme.config.github_url %}
+          <a class="btn btn--primary" href="{{ theme.config.github_url }}" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        {% endif %}
+        {% if theme.config.contact_email %}
+          <a class="btn btn--outline" href="mailto:{{ theme.config.contact_email }}">{{ t(key='connect.email') }}</a>
+        {% endif %}
+        <a class="btn btn--outline" href="/rss.xml">{{ t(key='connect.subscribe') }}</a>
+      </div>
+    </div>
+  </div>
+</section>

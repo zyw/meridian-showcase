@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default(value='zh-CN') }}" data-theme="{{ theme.config.color_mode | default(value='light') }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ site.name | default(value='v5ai.xin') }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ asset(path='css/style.css') }}" />
+  <style>
+    :root {
+      --accent: {{ theme.config.accent_color | default(value='#2563EB') }};
+      --banner-height: {{ theme.config.banner_height | default(value=620) }}px;
+      --brand-logo-size: {{ theme.config.logo_size | default(value=28) }}px;
+      --brand-logo-radius: {{ theme.config.logo_radius | default(value=8) }}px;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ms-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  {{ bubo.head_inject | safe }}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include "partials/header.html" %}
+
+  <main id="main-content" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/search_modal.html" %}
+
+  <div class="lightbox" id="ms-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox__close" id="ms-lightbox-close" aria-label="Close">×</button>
+    <figure class="lightbox__figure">
+      <img id="ms-lightbox-img" src="" alt="" />
+      <figcaption id="ms-lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="{{ asset(path='js/main.js') }}" defer></script>
+  {{ bubo.body_inject | safe }}
+</body>
+</html>

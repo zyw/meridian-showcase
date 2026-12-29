@@ -1,0 +1,77 @@
+<section id="vision" class="section section--vision">
+  <div class="wrap">
+    <div class="vision-grid">
+      <div class="vision-story">
+        {% if theme.config.about_eyebrow %}
+          <span class="eyebrow">{{ theme.config.about_eyebrow }}</span>
+        {% endif %}
+        <h1 class="section-title">{{ theme.config.about_title | default(value='把想法做成能长期运行的软件') }}</h1>
+
+        {% if theme.config.about_lead or profile.bio %}
+          <p class="vision-lead">{{ theme.config.about_lead | default(value=profile.bio) }}</p>
+        {% endif %}
+
+        {% if theme.config.about_body %}
+          <p class="vision-body">{{ theme.config.about_body }}</p>
+        {% endif %}
+
+        <div class="identity-links">
+          {% if theme.config.github_url %}
+            <a class="identity-pill identity-pill--dark" href="{{ theme.config.github_url }}" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+              </svg>
+              <span>{{ theme.config.github_label | default(value=t(key='vision.github')) }}</span>
+              <span class="pill-arrow" aria-hidden="true">↗</span>
+            </a>
+          {% endif %}
+
+          {% if theme.config.website_url %}
+            <a class="identity-pill identity-pill--accent" href="{{ theme.config.website_url }}" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span>{{ theme.config.website_label | default(value=t(key='vision.website')) }}</span>
+              <span class="pill-arrow" aria-hidden="true">↗</span>
+            </a>
+          {% endif %}
+
+          {% if profile.socials %}
+            {% for s in profile.socials %}
+              {% if s.url %}
+                <a class="identity-pill" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">
+                  <span>{{ s.name | default(value=s.label) }}</span>
+                  <span class="pill-arrow" aria-hidden="true">↗</span>
+                </a>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="vision-card">
+        <div class="vision-card__quote">
+          <span class="vision-card__tag">{{ theme.config.vision_title | default(value='我的远景') }}</span>
+          <p class="vision-card__text">{{ theme.config.vision_statement }}</p>
+        </div>
+
+        {% if theme.config.about_pillars %}
+          <div class="pillars">
+            {% for item in theme.config.about_pillars %}
+              {% if item.label or item.value %}
+                <div class="pillar-item">
+                  <span class="pillar-item__num">0{{ loop.index }}</span>
+                  <div class="pillar-item__body">
+                    <h3>{{ item.label }}</h3>
+                    <p>{{ item.value }}</p>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

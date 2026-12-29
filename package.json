@@ -1,0 +1,11 @@
+{
+  "name": "meridian-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local preview server & bundler for Bubo CMS theme Meridian Showcase",
+  "scripts": {
+    "preview": "node scripts/preview-server.mjs",
+    "pack": "node scripts/pack.mjs"
+  }
+}

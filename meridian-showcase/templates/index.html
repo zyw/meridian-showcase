@@ -1,0 +1,31 @@
+{% extends "layouts/base.html" %}
+{% block body_class %}page-home{% endblock %}
+{% block title %}{{ site.name | default(value='v5ai.xin') }}{% if site.description %} · {{ site.description }}{% endif %}{% endblock %}
+{% block content %}
+  {% if theme.config.home_sections %}
+    {% for sec in theme.config.home_sections %}
+      {% if sec.enabled != false %}
+        {% if sec.id == 'banner' %}
+          {% include "partials/banner.html" %}
+        {% elif sec.id == 'vision' %}
+          {% include "partials/home_vision.html" %}
+        {% elif sec.id == 'projects' %}
+          {% include "partials/home_projects.html" %}
+        {% elif sec.id == 'posts' %}
+          {% include "partials/home_posts.html" %}
+        {% elif sec.id == 'now' %}
+          {% include "partials/home_now.html" %}
+        {% elif sec.id == 'connect' %}
+          {% include "partials/home_connect.html" %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    {% include "partials/banner.html" %}
+    {% include "partials/home_vision.html" %}
+    {% include "partials/home_projects.html" %}
+    {% include "partials/home_posts.html" %}
+    {% include "partials/home_now.html" %}
+    {% include "partials/home_connect.html" %}
+  {% endif %}
+{% endblock %}

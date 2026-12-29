@@ -1,0 +1,6 @@
+{% extends "layouts/base.html" %}
+{% block body_class %}page-projects{% endblock %}
+{% block title %}{{ theme.config.projects_title | default(value='产品与项目矩阵') }} - {{ site.name }}{% endblock %}
+{% block content %}
+  {% include "partials/home_projects.html" %}
+{% endblock %}

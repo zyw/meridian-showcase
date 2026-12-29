@@ -1,0 +1,83 @@
+{% extends "layouts/base.html" %}
+{% block body_class %}page-archive{% endblock %}
+{% block title %}{{ t(key='posts.all') }} - {{ site.name }}{% endblock %}
+{% block content %}
+  <section class="section section--archive">
+    <div class="wrap">
+      <div class="archive-head">
+        <span class="eyebrow">{{ theme.config.posts_eyebrow | default(value='WRITING') }}</span>
+        <h1 class="section-title">{{ t(key='posts.all') }}</h1>
+        {% if theme.config.posts_subtitle %}
+          <p class="section-subtitle">{{ theme.config.posts_subtitle }}</p>
+        {% endif %}
+      </div>
+
+      {% if categories %}
+        <div class="taxonomy-bar" aria-label="文章分类">
+          <a class="tax-chip tax-chip--active" href="/posts/">{{ t(key='posts.all') }}</a>
+          {% for cat in categories %}
+            <a class="tax-chip" href="{{ cat.url }}">{{ cat.name }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if posts %}
+        <div class="posts-list">
+          {% for post in posts %}
+            <article class="post-row">
+              {% if post.cover_url %}
+                <a class="post-row__thumb" href="{{ post.url }}">
+                  <img src="{{ post.cover_url }}" alt="{{ post.title }}" loading="lazy" />
+                </a>
+              {% endif %}
+              <div class="post-row__main">
+                <div class="post-row__meta">
+                  <time datetime="{{ post.published_at }}">{{ post.published_at | date(format="%Y-%m-%d") }}</time>
+                  {% if post.category %}
+                    <span class="meta-sep">·</span>
+                    <span class="post-cat">{{ post.category }}</span>
+                  {% endif %}
+                  <span class="meta-sep">·</span>
+                  <span>{{ post.reading_minutes }} {{ t(key='posts.min_read') }}</span>
+                </div>
+                <h2 class="post-row__title">
+                  <a href="{{ post.url }}">{{ post.title }}</a>
+                </h2>
+                {% if post.summary %}
+                  <p class="post-row__summary">{{ post.summary }}</p>
+                {% endif %}
+                {% if post.tags %}
+                  <div class="post-row__tags">
+                    {% for tg in post.tags %}
+                      <span class="tag-pill">#{{ tg }}</span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        {% if pagination and pagination.total_pages > 1 %}
+          <nav class="pagination" aria-label="文章分页">
+            {% if pagination.prev_url %}
+              <a class="btn btn--outline" href="{{ pagination.prev_url }}">← {{ t(key='posts.prev_page') }}</a>
+            {% else %}
+              <span class="pagination__spacer"></span>
+            {% endif %}
+            <span class="pagination__info">{{ pagination.current_page }} / {{ pagination.total_pages }}</span>
+            {% if pagination.next_url %}
+              <a class="btn btn--outline" href="{{ pagination.next_url }}">{{ t(key='posts.next_page') }} →</a>
+            {% else %}
+              <span class="pagination__spacer"></span>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="empty-card">
+          <p>{{ t(key='posts.empty') }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

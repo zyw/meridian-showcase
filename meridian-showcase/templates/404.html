@@ -1,0 +1,16 @@
+{% extends "layouts/base.html" %}
+{% block body_class %}page-404{% endblock %}
+{% block title %}404 - {{ site.name }}{% endblock %}
+{% block content %}
+  <section class="section section--notfound">
+    <div class="wrap notfound-box">
+      <span class="notfound-code">404</span>
+      <h1>{{ t(key='not_found.title') }}</h1>
+      <p>{{ t(key='not_found.desc') }}</p>
+      <div class="notfound-actions">
+        <a class="btn btn--primary" href="/">{{ t(key='posts.back_home') }}</a>
+        <a class="btn btn--outline" href="/posts/">{{ t(key='posts.all') }}</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

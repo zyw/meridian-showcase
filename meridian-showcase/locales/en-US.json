@@ -1,0 +1,56 @@
+{
+  "nav": {
+    "home": "Home",
+    "vision": "Vision",
+    "projects": "Projects",
+    "posts": "Blog",
+    "search": "Search",
+    "rss": "RSS"
+  },
+  "banner": {
+    "visit": "Visit Website",
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "pause": "Pause autoplay",
+    "play": "Resume autoplay",
+    "explore_all": "Explore Projects"
+  },
+  "vision": {
+    "github": "GitHub Profile",
+    "website": "Personal Site",
+    "principles": "Core Principles"
+  },
+  "projects": {
+    "all": "All Projects",
+    "visit": "Open Site",
+    "repo": "Source",
+    "online": "Online",
+    "offline": "Offline",
+    "empty": "No projects published yet. Add project entries in Bubo CMS."
+  },
+  "posts": {
+    "all": "All Posts",
+    "min_read": "min read",
+    "prev": "Previous",
+    "next": "Next",
+    "prev_page": "Previous Page",
+    "next_page": "Next Page",
+    "toc": "On this page",
+    "empty": "No articles published yet.",
+    "back_home": "Back to Home"
+  },
+  "search": {
+    "placeholder": "Search posts by title, summary, or tag...",
+    "empty": "No matching articles found",
+    "hint": "Press ESC to close"
+  },
+  "connect": {
+    "friends": "Friends",
+    "email": "Send Email",
+    "subscribe": "Subscribe RSS"
+  },
+  "not_found": {
+    "title": "Page Not Found",
+    "desc": "The page you are looking for may have moved or no longer exists."
+  }
+}
