@@ -12,17 +12,8 @@
         {% if slide.enabled != false %}
           {% if slide.id == 'baize' %}
             <article class="banner-slide banner-slide--baize" data-slide-id="baize" data-slide-label="{{ theme.config.banner_baize_title | default(value='白泽 Baize') }}">
-              {% if theme.config.banner_baize_image %}
-                <img class="banner-slide__bg" src="{{ theme.config.banner_baize_image }}" alt="{{ theme.config.banner_baize_title | default(value='白泽 Baize') }}" />
-                <div class="banner-slide__scrim"></div>
-              {% else %}
-                <div class="banner-slide__art" aria-hidden="true">
-                  <div class="art-grid"></div>
-                  <div class="art-orb art-orb--a"></div>
-                  <div class="art-orb art-orb--b"></div>
-                  <div class="art-glyph">BAIZE · NARP v2</div>
-                </div>
-              {% endif %}
+              <img class="banner-slide__bg" src="{% if theme.config.banner_baize_image %}{{ theme.config.banner_baize_image }}{% else %}{{ asset(path='images/banners/baize-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_baize_title | default(value='白泽 Baize') }}" />
+              <div class="banner-slide__scrim"></div>
               <div class="wrap banner-slide__inner">
                 <div class="banner-slide__content">
                   <div class="banner-slide__meta">
@@ -43,17 +34,8 @@
             </article>
           {% elif slide.id == 'heron' %}
             <article class="banner-slide banner-slide--heron" data-slide-id="heron" data-slide-label="{{ theme.config.banner_heron_title | default(value='苍鹭 Heron') }}">
-              {% if theme.config.banner_heron_image %}
-                <img class="banner-slide__bg" src="{{ theme.config.banner_heron_image }}" alt="{{ theme.config.banner_heron_title | default(value='苍鹭 Heron') }}" />
-                <div class="banner-slide__scrim"></div>
-              {% else %}
-                <div class="banner-slide__art" aria-hidden="true">
-                  <div class="art-grid"></div>
-                  <div class="art-orb art-orb--a"></div>
-                  <div class="art-orb art-orb--b"></div>
-                  <div class="art-glyph">HERON · SKILLS</div>
-                </div>
-              {% endif %}
+              <img class="banner-slide__bg" src="{% if theme.config.banner_heron_image %}{{ theme.config.banner_heron_image }}{% else %}{{ asset(path='images/banners/heron-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_heron_title | default(value='苍鹭 Heron') }}" />
+              <div class="banner-slide__scrim"></div>
               <div class="wrap banner-slide__inner">
                 <div class="banner-slide__content">
                   <div class="banner-slide__meta">
@@ -74,17 +56,8 @@
             </article>
           {% elif slide.id == 'kingfisher' %}
             <article class="banner-slide banner-slide--kingfisher" data-slide-id="kingfisher" data-slide-label="{{ theme.config.banner_kingfisher_title | default(value='翠鸟 Kingfisher') }}">
-              {% if theme.config.banner_kingfisher_image %}
-                <img class="banner-slide__bg" src="{{ theme.config.banner_kingfisher_image }}" alt="{{ theme.config.banner_kingfisher_title | default(value='翠鸟 Kingfisher') }}" />
-                <div class="banner-slide__scrim"></div>
-              {% else %}
-                <div class="banner-slide__art" aria-hidden="true">
-                  <div class="art-grid"></div>
-                  <div class="art-orb art-orb--a"></div>
-                  <div class="art-orb art-orb--b"></div>
-                  <div class="art-glyph">KINGFISHER</div>
-                </div>
-              {% endif %}
+              <img class="banner-slide__bg" src="{% if theme.config.banner_kingfisher_image %}{{ theme.config.banner_kingfisher_image }}{% else %}{{ asset(path='images/banners/kingfisher-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_kingfisher_title | default(value='翠鸟 Kingfisher') }}" />
+              <div class="banner-slide__scrim"></div>
               <div class="wrap banner-slide__inner">
                 <div class="banner-slide__content">
                   <div class="banner-slide__meta">
@@ -105,17 +78,8 @@
             </article>
           {% elif slide.id == 'nudge' %}
             <article class="banner-slide banner-slide--nudge" data-slide-id="nudge" data-slide-label="{{ theme.config.banner_nudge_title | default(value='轻推 Nudge') }}">
-              {% if theme.config.banner_nudge_image %}
-                <img class="banner-slide__bg" src="{{ theme.config.banner_nudge_image }}" alt="{{ theme.config.banner_nudge_title | default(value='轻推 Nudge') }}" />
-                <div class="banner-slide__scrim"></div>
-              {% else %}
-                <div class="banner-slide__art" aria-hidden="true">
-                  <div class="art-grid"></div>
-                  <div class="art-orb art-orb--a"></div>
-                  <div class="art-orb art-orb--b"></div>
-                  <div class="art-glyph">NUDGE · REMIND</div>
-                </div>
-              {% endif %}
+              <img class="banner-slide__bg" src="{% if theme.config.banner_nudge_image %}{{ theme.config.banner_nudge_image }}{% else %}{{ asset(path='images/banners/nudge-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_nudge_title | default(value='轻推 Nudge') }}" />
+              <div class="banner-slide__scrim"></div>
               <div class="wrap banner-slide__inner">
                 <div class="banner-slide__content">
                   <div class="banner-slide__meta">
@@ -136,17 +100,8 @@
             </article>
           {% elif slide.id == 'ai' %}
             <article class="banner-slide banner-slide--ai" data-slide-id="ai" data-slide-label="{{ theme.config.banner_ai_title | default(value='v5ai-nb') }}">
-              {% if theme.config.banner_ai_image %}
-                <img class="banner-slide__bg" src="{{ theme.config.banner_ai_image }}" alt="{{ theme.config.banner_ai_title | default(value='v5ai-nb') }}" />
-                <div class="banner-slide__scrim"></div>
-              {% else %}
-                <div class="banner-slide__art" aria-hidden="true">
-                  <div class="art-grid"></div>
-                  <div class="art-orb art-orb--a"></div>
-                  <div class="art-orb art-orb--b"></div>
-                  <div class="art-glyph">V5AI-NB · AGENT</div>
-                </div>
-              {% endif %}
+              <img class="banner-slide__bg" src="{% if theme.config.banner_ai_image %}{{ theme.config.banner_ai_image }}{% else %}{{ asset(path='images/banners/ai-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_ai_title | default(value='v5ai-nb') }}" />
+              <div class="banner-slide__scrim"></div>
               <div class="wrap banner-slide__inner">
                 <div class="banner-slide__content">
                   <div class="banner-slide__meta">
@@ -167,17 +122,8 @@
             </article>
           {% elif slide.id == 'v5md' %}
             <article class="banner-slide banner-slide--v5md" data-slide-id="v5md" data-slide-label="{{ theme.config.banner_v5md_title | default(value='v5md') }}">
-              {% if theme.config.banner_v5md_image %}
-                <img class="banner-slide__bg" src="{{ theme.config.banner_v5md_image }}" alt="{{ theme.config.banner_v5md_title | default(value='v5md') }}" />
-                <div class="banner-slide__scrim"></div>
-              {% else %}
-                <div class="banner-slide__art" aria-hidden="true">
-                  <div class="art-grid"></div>
-                  <div class="art-orb art-orb--a"></div>
-                  <div class="art-orb art-orb--b"></div>
-                  <div class="art-glyph">V5MD · MARKDOWN</div>
-                </div>
-              {% endif %}
+              <img class="banner-slide__bg" src="{% if theme.config.banner_v5md_image %}{{ theme.config.banner_v5md_image }}{% else %}{{ asset(path='images/banners/v5md-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_v5md_title | default(value='v5md') }}" />
+              <div class="banner-slide__scrim"></div>
               <div class="wrap banner-slide__inner">
                 <div class="banner-slide__content">
                   <div class="banner-slide__meta">
@@ -198,17 +144,8 @@
             </article>
           {% elif slide.id == 'v5notes' %}
             <article class="banner-slide banner-slide--v5notes" data-slide-id="v5notes" data-slide-label="{{ theme.config.banner_v5notes_title | default(value='V5notes') }}">
-              {% if theme.config.banner_v5notes_image %}
-                <img class="banner-slide__bg" src="{{ theme.config.banner_v5notes_image }}" alt="{{ theme.config.banner_v5notes_title | default(value='V5notes') }}" />
-                <div class="banner-slide__scrim"></div>
-              {% else %}
-                <div class="banner-slide__art" aria-hidden="true">
-                  <div class="art-grid"></div>
-                  <div class="art-orb art-orb--a"></div>
-                  <div class="art-orb art-orb--b"></div>
-                  <div class="art-glyph">V5NOTES · CLOUD</div>
-                </div>
-              {% endif %}
+              <img class="banner-slide__bg" src="{% if theme.config.banner_v5notes_image %}{{ theme.config.banner_v5notes_image }}{% else %}{{ asset(path='images/banners/v5notes-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_v5notes_title | default(value='V5notes') }}" />
+              <div class="banner-slide__scrim"></div>
               <div class="wrap banner-slide__inner">
                 <div class="banner-slide__content">
                   <div class="banner-slide__meta">
@@ -229,17 +166,8 @@
             </article>
           {% elif slide.id == 'v5xs' %}
             <article class="banner-slide banner-slide--v5xs" data-slide-id="v5xs" data-slide-label="{{ theme.config.banner_v5xs_title | default(value='v5xs') }}">
-              {% if theme.config.banner_v5xs_image %}
-                <img class="banner-slide__bg" src="{{ theme.config.banner_v5xs_image }}" alt="{{ theme.config.banner_v5xs_title | default(value='v5xs') }}" />
-                <div class="banner-slide__scrim"></div>
-              {% else %}
-                <div class="banner-slide__art" aria-hidden="true">
-                  <div class="art-grid"></div>
-                  <div class="art-orb art-orb--a"></div>
-                  <div class="art-orb art-orb--b"></div>
-                  <div class="art-glyph">V5XS · MACOS</div>
-                </div>
-              {% endif %}
+              <img class="banner-slide__bg" src="{% if theme.config.banner_v5xs_image %}{{ theme.config.banner_v5xs_image }}{% else %}{{ asset(path='images/banners/v5xs-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_v5xs_title | default(value='v5xs') }}" />
+              <div class="banner-slide__scrim"></div>
               <div class="wrap banner-slide__inner">
                 <div class="banner-slide__content">
                   <div class="banner-slide__meta">

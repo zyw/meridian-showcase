@@ -28,6 +28,22 @@
                   data-zoomable
                   data-caption="{{ p.name }}"
                 />
+              {% elif p.slug == 'baize' %}
+                <img src="{{ asset(path='images/covers/baize-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+              {% elif p.slug == 'heron' %}
+                <img src="{{ asset(path='images/covers/heron-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+              {% elif p.slug == 'kingfisher' %}
+                <img src="{{ asset(path='images/covers/kingfisher-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+              {% elif p.slug == 'nudge' %}
+                <img src="{{ asset(path='images/covers/nudge-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+              {% elif p.slug == 'v5ai-nb' or p.slug == 'ai' %}
+                <img src="{{ asset(path='images/covers/ai-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+              {% elif p.slug == 'v5md' %}
+                <img src="{{ asset(path='images/covers/v5md-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+              {% elif p.slug == 'v5notes' %}
+                <img src="{{ asset(path='images/covers/v5notes-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+              {% elif p.slug == 'v5xs' %}
+                <img src="{{ asset(path='images/covers/v5xs-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
               {% else %}
                 <div class="project-card__placeholder project-card__placeholder--{{ loop.index }}">
                   <span>{{ p.name }}</span>
@@ -89,11 +105,7 @@
             {% if slide.id == 'baize' %}
               <article class="project-card">
                 <div class="project-card__media">
-                  {% if theme.config.banner_baize_image %}
-                    <img src="{{ theme.config.banner_baize_image }}" alt="{{ theme.config.banner_baize_title }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_baize_title }}" />
-                  {% else %}
-                    <div class="project-card__placeholder project-card__placeholder--baize"><span>BAIZE</span></div>
-                  {% endif %}
+                  <img src="{{ asset(path='images/covers/baize-cover.webp') }}" alt="{{ theme.config.banner_baize_title | default(value='白泽 · Baize') }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_baize_title | default(value='白泽 · Baize') }}" />
                   {% if theme.config.show_uptime_dot != false %}
                     <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
@@ -112,11 +124,7 @@
             {% elif slide.id == 'heron' %}
               <article class="project-card">
                 <div class="project-card__media">
-                  {% if theme.config.banner_heron_image %}
-                    <img src="{{ theme.config.banner_heron_image }}" alt="{{ theme.config.banner_heron_title }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_heron_title }}" />
-                  {% else %}
-                    <div class="project-card__placeholder project-card__placeholder--heron"><span>HERON</span></div>
-                  {% endif %}
+                  <img src="{{ asset(path='images/covers/heron-cover.webp') }}" alt="{{ theme.config.banner_heron_title | default(value='苍鹭 · Heron') }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_heron_title | default(value='苍鹭 · Heron') }}" />
                   {% if theme.config.show_uptime_dot != false %}
                     <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
@@ -135,11 +143,7 @@
             {% elif slide.id == 'kingfisher' %}
               <article class="project-card">
                 <div class="project-card__media">
-                  {% if theme.config.banner_kingfisher_image %}
-                    <img src="{{ theme.config.banner_kingfisher_image }}" alt="{{ theme.config.banner_kingfisher_title }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_kingfisher_title }}" />
-                  {% else %}
-                    <div class="project-card__placeholder project-card__placeholder--kingfisher"><span>KINGFISHER</span></div>
-                  {% endif %}
+                  <img src="{{ asset(path='images/covers/kingfisher-cover.webp') }}" alt="{{ theme.config.banner_kingfisher_title | default(value='翠鸟 · Kingfisher') }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_kingfisher_title | default(value='翠鸟 · Kingfisher') }}" />
                   {% if theme.config.show_uptime_dot != false %}
                     <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
@@ -158,11 +162,7 @@
             {% elif slide.id == 'nudge' %}
               <article class="project-card">
                 <div class="project-card__media">
-                  {% if theme.config.banner_nudge_image %}
-                    <img src="{{ theme.config.banner_nudge_image }}" alt="{{ theme.config.banner_nudge_title }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_nudge_title }}" />
-                  {% else %}
-                    <div class="project-card__placeholder project-card__placeholder--nudge"><span>NUDGE</span></div>
-                  {% endif %}
+                  <img src="{{ asset(path='images/covers/nudge-cover.webp') }}" alt="{{ theme.config.banner_nudge_title | default(value='轻推 · Nudge') }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_nudge_title | default(value='轻推 · Nudge') }}" />
                   {% if theme.config.show_uptime_dot != false %}
                     <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
@@ -181,11 +181,7 @@
             {% elif slide.id == 'ai' %}
               <article class="project-card">
                 <div class="project-card__media">
-                  {% if theme.config.banner_ai_image %}
-                    <img src="{{ theme.config.banner_ai_image }}" alt="{{ theme.config.banner_ai_title }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_ai_title }}" />
-                  {% else %}
-                    <div class="project-card__placeholder project-card__placeholder--ai"><span>V5AI-NB</span></div>
-                  {% endif %}
+                  <img src="{{ asset(path='images/covers/ai-cover.webp') }}" alt="{{ theme.config.banner_ai_title | default(value='v5ai-nb · AI 平台') }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_ai_title | default(value='v5ai-nb · AI 平台') }}" />
                   {% if theme.config.show_uptime_dot != false %}
                     <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
@@ -204,11 +200,7 @@
             {% elif slide.id == 'v5md' %}
               <article class="project-card">
                 <div class="project-card__media">
-                  {% if theme.config.banner_v5md_image %}
-                    <img src="{{ theme.config.banner_v5md_image }}" alt="{{ theme.config.banner_v5md_title }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_v5md_title }}" />
-                  {% else %}
-                    <div class="project-card__placeholder project-card__placeholder--v5md"><span>V5MD</span></div>
-                  {% endif %}
+                  <img src="{{ asset(path='images/covers/v5md-cover.webp') }}" alt="{{ theme.config.banner_v5md_title | default(value='v5md · 编辑器') }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_v5md_title | default(value='v5md · 编辑器') }}" />
                   {% if theme.config.show_uptime_dot != false %}
                     <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
@@ -227,11 +219,7 @@
             {% elif slide.id == 'v5notes' %}
               <article class="project-card">
                 <div class="project-card__media">
-                  {% if theme.config.banner_v5notes_image %}
-                    <img src="{{ theme.config.banner_v5notes_image }}" alt="{{ theme.config.banner_v5notes_title }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_v5notes_title }}" />
-                  {% else %}
-                    <div class="project-card__placeholder project-card__placeholder--v5notes"><span>V5NOTES</span></div>
-                  {% endif %}
+                  <img src="{{ asset(path='images/covers/v5notes-cover.webp') }}" alt="{{ theme.config.banner_v5notes_title | default(value='V5notes · 云笔记') }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_v5notes_title | default(value='V5notes · 云笔记') }}" />
                   {% if theme.config.show_uptime_dot != false %}
                     <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
@@ -250,11 +238,7 @@
             {% elif slide.id == 'v5xs' %}
               <article class="project-card">
                 <div class="project-card__media">
-                  {% if theme.config.banner_v5xs_image %}
-                    <img src="{{ theme.config.banner_v5xs_image }}" alt="{{ theme.config.banner_v5xs_title }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_v5xs_title }}" />
-                  {% else %}
-                    <div class="project-card__placeholder project-card__placeholder--v5xs"><span>V5XS</span></div>
-                  {% endif %}
+                  <img src="{{ asset(path='images/covers/v5xs-cover.webp') }}" alt="{{ theme.config.banner_v5xs_title | default(value='v5xs for macOS') }}" loading="lazy" data-zoomable data-caption="{{ theme.config.banner_v5xs_title | default(value='v5xs for macOS') }}" />
                   {% if theme.config.show_uptime_dot != false %}
                     <span class="status-chip status-chip--up"><span class="status-dot" aria-hidden="true"></span><span data-i18n="projects.online">{{ t(key='projects.online') }}</span></span>
                   {% endif %}
