@@ -295,9 +295,21 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .banner-slide__scrim {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
-    linear-gradient(95deg, rgba(7, 11, 22, 0.84) 0%, rgba(7, 11, 22, 0.56) 52%, rgba(7, 11, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(7, 11, 22, 0.12) 0%, rgba(7, 11, 22, 0.65) 100%);
+    linear-gradient(
+      90deg,
+      rgba(7, 11, 22, 0.68) 0%,
+      rgba(7, 11, 22, 0.42) 34%,
+      rgba(7, 11, 22, 0.1) 50%,
+      rgba(7, 11, 22, 0) 62%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 11, 22, 0) 0%,
+      rgba(7, 11, 22, 0) 80%,
+      rgba(7, 11, 22, 0.4) 100%
+    );
 }
 
 /* Bespoke Product Backdrop Artwork (when no custom banner image is uploaded) */
@@ -441,13 +453,15 @@ html[data-theme="dark"] .icon-moon { display: none; }
   line-height: 1.16;
   letter-spacing: -0.025em;
   color: #ffffff;
+  text-shadow: 0 2px 16px rgba(7, 11, 22, 0.32);
 }
 .banner-slide__desc {
   margin: 18px 0 0;
   font-size: clamp(15px, 1.35vw, 18px);
   line-height: 1.72;
-  color: rgba(241, 245, 249, 0.88);
+  color: rgba(241, 245, 249, 0.92);
   max-width: 600px;
+  text-shadow: 0 1px 10px rgba(7, 11, 22, 0.3);
 }
 .banner-slide__actions {
   margin-top: 28px;
@@ -1652,6 +1666,9 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
 
   .hero-banner__viewport { height: 500px; }
+  .banner-slide__scrim {
+    background: linear-gradient(180deg, rgba(7, 11, 22, 0.45) 0%, rgba(7, 11, 22, 0.62) 100%);
+  }
   .banner-arrow { display: none; }
   .art-glyph { display: none; }
 

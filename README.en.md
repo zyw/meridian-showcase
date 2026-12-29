@@ -11,6 +11,7 @@
 - [Key Features](#key-features)
 - [Directory Structure](#directory-structure)
 - [Quick Start (Site Owners)](#quick-start-site-owners)
+- [Visual Assets & Image Guidelines](#visual-assets--image-guidelines)
 - [Local Development & Live Preview](#local-development--live-preview)
 - [Developer API & Template Contract](#developer-api--template-contract)
   - [1. `theme.json` & `settings_schema` Field Types](#1-themejson--settings_schema-field-types)
@@ -46,7 +47,7 @@ bubo-theme/
 │   ├── preview-server.mjs             # Zero-dependency local preview server
 │   └── pack.mjs                       # Manifest validator & .zip packager
 ├── dist/
-│   └── meridian-showcase-1.0.2.zip    # Upload-ready Bubo CMS theme package
+│   └── meridian-showcase-1.0.3.zip    # Upload-ready Bubo CMS theme package
 └── meridian-showcase/                 # Standard Bubo CMS theme root
     ├── theme.json                     # Theme manifest & 81-field settings_schema
     ├── preview.svg                    # Theme cover preview (1200×750)
@@ -86,7 +87,7 @@ bubo-theme/
 ### 1. Install in Bubo CMS
 
 1. Open your Bubo Admin Console: `https://bubo-admin.v5ai.xin/cms?tab=themes`.
-2. Click **Upload Theme** and select [dist/meridian-showcase-1.0.2.zip](./dist/meridian-showcase-1.0.2.zip).
+2. Click **Upload Theme** and select [dist/meridian-showcase-1.0.3.zip](./dist/meridian-showcase-1.0.3.zip).
 3. Bubo automatically validates `theme.json`, SemVer versioning, and all template syntax.
 
 ### 2. Upload Product Banners & Reorder Slides
@@ -100,6 +101,47 @@ bubo-theme/
 - Edit your mission statement, vision quote, GitHub URL, personal website URL, and core principles under the **Mission & Vision** group.
 - Reorder or hide any homepage section under **Homepage Layout & Appearance → `home_sections`**.
 - Click **Preview** to inspect the draft build, then **Apply & Publish** to deploy via atomic symlink swap.
+
+---
+
+## Visual Assets & Image Guidelines
+
+To keep both the full-width hero carousel and product matrix cards sharp across standard desktops, Retina displays, and mobile viewports, follow these sizing and composition rules when creating or generating artwork:
+
+### 1. Dimensions & Aspect Ratios
+
+| Asset Type | Container Rules & Rendered Size | Recommended Dimensions | Cropping |
+| :--- | :--- | :--- | :--- |
+| **Hero Banner**<br>`.banner-slide__bg` | `100%` viewport width × `620px` default height (`420–860px` configurable; `500px` on mobile)<br>Typical ratio `~2.32:1` (`1440×620`) to `3.1:1` (`1920×620`) | **Standard: `1920 × 800 px`** (`2.4:1`)<br>**HiDPI: `2560 × 1080 px`** | `object-fit: cover`<br>centered |
+| **Product Matrix Cover**<br>`.project-card__media` | Fixed **`16 : 10`** (`1.6:1`) aspect ratio<br>• 3 cols (default): `~375 × 234 px`<br>• 2 cols (large): `~574 × 359 px`<br>• 4 cols (compact): `~275 × 172 px` | **Standard: `1280 × 800 px`** (`16:10`)<br>**Lightweight: `960 × 600 px`**<br>(Minimum `800 × 500 px`) | `object-fit: cover`<br>centered |
+
+### 2. Composition & Safe-Area Rules
+
+- **Hero Banner (`1920 × 800 px`)**:
+  - **Left 45% atmospheric space**: The theme overlays a dark gradient scrim (`.banner-slide__scrim`) with white badge, headline, summary, and CTA buttons on the left. Keep the left side dark, atmospheric, and low-contrast.
+  - **Right 55% focal visual**: Place the product's signature UI preview, architecture diagram, or device mockup on the right half, accented with each official site's brand glow.
+  - **Bottom `58px` clearance**: Reserve the bottom `58px` for the product dock bar (`.banner-dock`); position the main artwork slightly above vertical center (`~translateY(-54%)`).
+- **Product Matrix Cover (`1280 × 800 px`, `16:10`)**:
+  - **Centered showcase**: Faithfully reflect each product website's actual light/dark theme and brand palette with the key UI card centered and balanced margins.
+  - **Top-right safe zone**: The live uptime pill (`.status-chip`, e.g. `Online`) floats `12px` from the top-right edge. Place domain pills or logos on the top-left or center and keep the top-right corner clear.
+  - **Lightbox zoom quality**: Matrix covers support click-to-zoom lightbox preview (`data-zoomable`); `1280 × 800 px` optimized PNG or WebP ensures crisp full-screen inspection.
+- **Fallback reuse**: When CMS `projects` is empty and `show_default_projects_fallback` is enabled, cards automatically reuse the corresponding Banner image cropped to `16:10` (`object-fit: cover`).
+
+### 3. Local Preview Directory Convention
+
+Local preview assets live under `preview-assets/` at the repo root (served automatically at `/preview-assets/*` by `preview-server.mjs`):
+
+```text
+preview-assets/
+├── banners/                 # Hero banner images (1920×800)
+│   ├── baize-banner.png
+│   ├── heron-banner.png
+│   └── ...
+└── covers/                  # Product matrix cover images (1280×800, 16:10)
+    ├── baize-cover.png
+    ├── heron-cover.png
+    └── ...
+```
 
 ---
 

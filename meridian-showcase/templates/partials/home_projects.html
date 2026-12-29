@@ -47,7 +47,7 @@
                   <img class="project-card__logo" src="{{ p.logo_url }}" alt="" />
                 {% endif %}
                 <h3 class="project-card__title">
-                  <a href="{{ p.url | default(value='#') }}" target="_blank" rel="noopener noreferrer">{{ p.name }}</a>
+                  <a href="{{ p.url | default(value='#') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ p.name }}</a>
                 </h3>
                 {% if p.status %}
                   <span class="project-card__status">{{ p.status }}</span>
@@ -55,13 +55,13 @@
               </div>
 
               {% if p.description %}
-                <p class="project-card__desc">{{ p.description }}</p>
+                <p class="project-card__desc" data-i18n-auto>{{ p.description }}</p>
               {% endif %}
 
               {% if p.tags %}
                 <div class="project-card__tags">
                   {% for tag in p.tags %}
-                    <span class="tag-pill">{{ tag }}</span>
+                    <span class="tag-pill" data-i18n-auto>{{ tag }}</span>
                   {% endfor %}
                 </div>
               {% elif p.stack %}
