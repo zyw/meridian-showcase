@@ -1,0 +1,159 @@
+{
+  "site": {
+    "site_key": "v5ai_website",
+    "name": "平常心",
+    "description": "独立开发者 · AI 运行时与原生效率工具创作者",
+    "icon_url": "",
+    "primary_url": "https://v5ai.xin",
+    "lang": "zh-CN",
+    "feedback_enabled": true,
+    "analytics_enabled": false,
+    "navigation": [
+      { "label": "愿景", "url": "/#vision" },
+      { "label": "项目", "url": "/projects/" },
+      { "label": "文章", "url": "/posts/" },
+      { "label": "关于", "url": "/pages/about/" },
+      { "label": "GitHub", "url": "https://github.com/zyw" }
+    ]
+  },
+  "profile": {
+    "display_name": "平常心",
+    "avatar_url": "",
+    "title": "独立开发者 / 架构师",
+    "bio": "专注打磨轻量、克制、可私有部署的 AI 智能体运行时与原生开发者工具。",
+    "socials": [
+      { "name": "Bubo CMS", "url": "https://bubo-admin.v5ai.xin" }
+    ]
+  },
+  "theme_overrides": {
+    "projects_merge_defaults": false,
+    "banner_baize_image": "/preview-assets/banners/baize-banner.png",
+    "banner_heron_image": "/preview-assets/banners/heron-banner.png",
+    "banner_kingfisher_image": "/preview-assets/banners/kingfisher-banner.png",
+    "banner_nudge_image": "/preview-assets/banners/nudge-banner.png",
+    "banner_ai_image": "/preview-assets/banners/ai-banner.png",
+    "banner_v5md_image": "/preview-assets/banners/v5md-banner.png",
+    "banner_v5notes_image": "/preview-assets/banners/v5notes-banner.png",
+    "banner_v5xs_image": "/preview-assets/banners/v5xs-banner.png"
+  },
+  "projects": [
+    {
+      "slug": "baize",
+      "name": "白泽 · Baize",
+      "cover_url": "/preview-assets/covers/baize-cover.png",
+      "online": true,
+      "description": "统一 Java 控制面，通过 NARP v2 gRPC 双向流连接云端、业务系统与多端客户端，让智能体真正稳定融入核心业务。",
+      "tags": ["多语言 Agent 运行时平台", "gRPC"],
+      "url": "https://baize.v5ai.xin"
+    },
+    {
+      "slug": "heron",
+      "name": "苍鹭 · Heron",
+      "cover_url": "/preview-assets/covers/heron-cover.png",
+      "online": true,
+      "description": "把散落在各处的 Agent Skill 收拢成一份受版本管理的单一真实源，按需分发，让多工具升级变成一条命令。",
+      "tags": ["Agent Skill 资产管理", "Rust / Tauri"],
+      "url": "https://heron.v5ai.xin"
+    },
+    {
+      "slug": "kingfisher",
+      "name": "翠鸟 · Kingfisher",
+      "cover_url": "/preview-assets/covers/kingfisher-cover.png",
+      "online": true,
+      "description": "面向 macOS 与 Windows 的轻量、隐私优先剪贴板历史管理与即时翻译客户端，悬浮译文不抢占当前输入焦点。",
+      "tags": ["跨平台原生桌面套件", "Tauri 2 / Rust"],
+      "url": "https://kingfisher.v5ai.xin"
+    },
+    {
+      "slug": "nudge",
+      "name": "轻推 · Nudge",
+      "cover_url": "/preview-assets/covers/nudge-cover.png",
+      "online": true,
+      "description": "在合适的时间，轻轻推你一下。Android 原生 Java 与 iOS 原生 SwiftUI 打造，离线可靠、零打扰的随身提醒助手。",
+      "tags": ["原生轻量提醒应用", "Android / iOS"],
+      "url": "https://nudge.v5ai.xin"
+    },
+    {
+      "slug": "v5ai-nb",
+      "name": "v5ai-nb · AI 平台",
+      "cover_url": "/preview-assets/covers/ai-cover.png",
+      "online": true,
+      "description": "基于 JDK 21、Spring Boot 4 与 AgentScope Java 2.0 构建，统一编排模型、Agent、RAG 知识库、MCP 工具与运行观测。",
+      "tags": ["开源 AI 应用平台", "Spring Boot 4"],
+      "url": "https://ai.v5ai.xin"
+    },
+    {
+      "slug": "v5md",
+      "name": "v5md · 编辑器",
+      "cover_url": "/preview-assets/covers/v5md-cover.png",
+      "online": true,
+      "description": "以纯 Markdown 字符串为唯一数据源的无框架所见即所得编辑器，轻松嵌入 Vue 3、React 与原生 DOM，支持图表与思维导图插件。",
+      "tags": ["所见即所得 Markdown", "Vue / React"],
+      "url": "https://v5md.v5ai.xin"
+    },
+    {
+      "slug": "v5notes",
+      "name": "V5notes · 云笔记",
+      "cover_url": "/preview-assets/covers/v5notes-cover.png",
+      "online": true,
+      "description": "自主掌控数据的私有化 Markdown 云笔记系统，支持纯本地 .md 知识库、AI 助手、跨库搜索与整站发布。",
+      "tags": ["私有部署 Markdown 笔记", "Self-Hosted"],
+      "url": "https://v5notes.v5ai.xin"
+    },
+    {
+      "slug": "v5xs",
+      "name": "v5xs for macOS",
+      "cover_url": "/preview-assets/covers/v5xs-cover.png",
+      "online": true,
+      "description": "用 SwiftUI + AppKit 在菜单栏养一只跑得越快越忙的小动物，实时掌握 CPU/GPU/内存/网络/隐私状态，顺带深度清理应用。",
+      "tags": ["macOS 菜单栏系统监控", "SwiftUI"],
+      "url": "https://v5xs.v5ai.xin"
+    }
+  ],
+  "posts": [],
+  "pages": [
+    {
+      "title": "关于我",
+      "slug": "about",
+      "summary": "关于平常心与 v5ai 独立产品矩阵。",
+      "cover_url": "",
+      "category": "",
+      "tags": [],
+      "content_html": "<h2 id=\"hello\">你好，我是平常心</h2><p>长期关注 AI 智能体工程、服务端架构与原生桌面/移动效率工具，正在持续维护白泽 Baize、苍鹭 Heron、翠鸟 Kingfisher、轻推 Nudge、v5ai-nb、v5md、V5notes、v5xs 与雕鸮 Bubo 等系列项目。</p><h2 id=\"contact\">联系方式</h2><p>欢迎在 <a href=\"https://github.com/zyw\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> 上提 Issue 或交流想法。</p>",
+      "toc": [
+        { "id": "hello", "text": "你好，我是平常心", "level": 2 },
+        { "id": "contact", "text": "联系方式", "level": 2 }
+      ]
+    }
+  ],
+  "collections": {
+    "banners": [],
+    "products": [],
+    "friends": [
+      {
+        "title": "v5ai 主站",
+        "summary": "平常心的技术博客与独立产品主页",
+        "cover_url": "",
+        "extra_data": { "url": "https://v5ai.xin" }
+      },
+      {
+        "title": "白泽 Baize",
+        "summary": "多语言 Agent 运行时平台",
+        "cover_url": "",
+        "extra_data": { "url": "https://baize.v5ai.xin" }
+      },
+      {
+        "title": "苍鹭 Heron",
+        "summary": "Agent Skill 单一真实源管理",
+        "cover_url": "",
+        "extra_data": { "url": "https://heron.v5ai.xin" }
+      },
+      {
+        "title": "v5md 官网",
+        "summary": "所见即所得 Markdown 编辑器",
+        "cover_url": "",
+        "extra_data": { "url": "https://v5md.v5ai.xin" }
+      }
+    ]
+  }
+}

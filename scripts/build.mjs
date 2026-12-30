@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * 静态站点构建脚本：基于 Bubo 主题模板与 preview-data.json 生成可独立部署的静态站点（默认输出至 dist/site）
+ * 静态站点构建脚本：基于 Bubo 主题模板与 site-data.json 生成可独立部署的静态站点（默认输出至 dist/site）
+ * 注意：默认禁止使用带 _is_preview 标记的 preview-data.json，避免测试文章误发至正式环境。
  * 用法：
  *   pnpm run build
- *   node scripts/build.mjs --out ./dist/site --theme ./meridian-showcase --data ./preview-data.json
+ *   node scripts/build.mjs --out ./dist/site --theme ./meridian-showcase --data ./site-data.json
  */
 
 import fs from 'node:fs';
@@ -37,10 +38,13 @@ loadDotEnvLocal();
 function parseArgs(argv) {
   const out = {
     theme: path.join(ROOT_DIR, 'meridian-showcase'),
-    data: path.join(ROOT_DIR, 'preview-data.json'),
+    data: process.env.SITE_DATA
+      ? path.resolve(ROOT_DIR, process.env.SITE_DATA)
+      : path.join(ROOT_DIR, 'site-data.json'),
     out: path.join(ROOT_DIR, 'dist', 'site'),
     siteUrl: process.env.SITE_URL || '',
     icpNumber: process.env.ICP_NUMBER || '',
+    allowPreviewData: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -49,6 +53,7 @@ function parseArgs(argv) {
     else if (a === '--out' && argv[i + 1]) out.out = path.resolve(argv[++i]);
     else if (a === '--site-url' && argv[i + 1]) out.siteUrl = argv[++i];
     else if (a === '--icp' && argv[i + 1]) out.icpNumber = argv[++i];
+    else if (a === '--allow-preview-data') out.allowPreviewData = true;
   }
   return out;
 }
@@ -78,6 +83,13 @@ function copyDir(src, dest) {
 }
 
 const OPTS = parseArgs(process.argv.slice(2));
+if (fs.existsSync(OPTS.data)) {
+  const rawData = JSON.parse(fs.readFileSync(OPTS.data, 'utf8'));
+  if (rawData && rawData._is_preview === true && !OPTS.allowPreviewData) {
+    console.error(`✗ 拒绝构建：${OPTS.data} 包含本地预览测试数据（_is_preview: true），请使用 site-data.json 或显式传入 --allow-preview-data。`);
+    process.exit(1);
+  }
+}
 const engine = createEngine(OPTS.theme);
 const { baseCtx, catMap, tagMap } = loadBaseContext({
   themeDir: OPTS.theme,

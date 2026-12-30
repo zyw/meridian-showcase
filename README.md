@@ -200,7 +200,7 @@ npm run pack
 
 ### 静态站点构建与一键部署
 
-如需直接将当前主题与 [preview-data.json](./preview-data.json) 构建为独立静态站点并发布到 Bubo：
+如需直接将当前主题与正式站数据 [site-data.json](./site-data.json) 构建为独立静态站点并发布到 Bubo（本地测试文章仅保留在 [preview-data.json](./preview-data.json) 中，`build.mjs` 默认拦截含 `_is_preview: true` 的测试数据）：
 
 1. 参考 [.env.local.example](./.env.local.example) 在仓库根目录创建 `.env.local` 并配置 `BUBO_TOKEN`（`.env.local` 已被 `.gitignore` 忽略）：
 
