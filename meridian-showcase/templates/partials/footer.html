@@ -10,53 +10,76 @@
       {% if theme.config.footer_tagline %}
         <p class="foot-brand__tagline" data-i18n-auto>{{ theme.config.footer_tagline }}</p>
       {% endif %}
-      <div class="foot-links-row">
-        {% if theme.config.github_url %}
-          <a href="{{ theme.config.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {% if theme.config.footer_brand_links %}
+        <div class="foot-links-row">
+          {% for item in theme.config.footer_brand_links %}
+            {% if item.label and item.value %}
+              <a href="{{ item.value }}" data-i18n-auto>{{ item.label }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if theme.config.footer_col1_links %}
+      <div class="foot-col">
+        {% if theme.config.footer_col1_title %}
+          <h3 class="foot-col__title" data-i18n-auto>{{ theme.config.footer_col1_title }}</h3>
         {% endif %}
-        {% if theme.config.website_url %}
-          <a href="{{ theme.config.website_url }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ theme.config.website_label | default(value=t(key='footer.personal_site')) }}</a>
-        {% endif %}
-        <a href="/rss.xml">RSS</a>
-        <a href="/atom.xml">Atom</a>
+        <ul class="foot-list">
+          {% for item in theme.config.footer_col1_links %}
+            {% if item.label and item.value %}
+              <li><a href="{{ item.value }}" data-i18n-auto>{{ item.label }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
       </div>
-    </div>
+    {% endif %}
 
-    <div class="foot-col">
-      <h3 class="foot-col__title" data-i18n="footer.products">{{ t(key='footer.products') }}</h3>
-      <ul class="foot-list">
-        <li><a href="{{ theme.config.banner_baize_url | default(value='https://baize.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>白泽 Baize</a></li>
-        <li><a href="{{ theme.config.banner_heron_url | default(value='https://heron.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>苍鹭 Heron</a></li>
-        <li><a href="{{ theme.config.banner_kingfisher_url | default(value='https://kingfisher.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>翠鸟 Kingfisher</a></li>
-        <li><a href="{{ theme.config.banner_nudge_url | default(value='https://nudge.v5ai.xin') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>轻推 Nudge</a></li>
-      </ul>
-    </div>
+    {% if theme.config.footer_col2_links %}
+      <div class="foot-col">
+        {% if theme.config.footer_col2_title %}
+          <h3 class="foot-col__title" data-i18n-auto>{{ theme.config.footer_col2_title }}</h3>
+        {% endif %}
+        <ul class="foot-list">
+          {% for item in theme.config.footer_col2_links %}
+            {% if item.label and item.value %}
+              <li><a href="{{ item.value }}" data-i18n-auto>{{ item.label }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
 
-    <div class="foot-col">
-      <h3 class="foot-col__title" data-i18n="footer.opensource">{{ t(key='footer.opensource') }}</h3>
-      <ul class="foot-list">
-        <li><a href="{{ theme.config.banner_ai_url | default(value='https://ai.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5ai-nb</a></li>
-        <li><a href="{{ theme.config.banner_v5md_url | default(value='https://v5md.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5md</a></li>
-        <li><a href="{{ theme.config.banner_v5notes_url | default(value='https://v5notes.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">V5notes</a></li>
-        <li><a href="{{ theme.config.banner_v5xs_url | default(value='https://v5xs.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">v5xs</a></li>
-      </ul>
-    </div>
-
-    <div class="foot-col">
-      <h3 class="foot-col__title" data-i18n="footer.navigation">{{ t(key='footer.navigation') }}</h3>
-      <ul class="foot-list">
-        <li><a href="/#vision" data-i18n="nav.vision">{{ t(key='nav.vision') }}</a></li>
-        <li><a href="/projects/" data-i18n="nav.projects">{{ t(key='nav.projects') }}</a></li>
-        <li><a href="/posts/" data-i18n="nav.posts">{{ t(key='nav.posts') }}</a></li>
-        {% for pg in pages %}
-          <li><a href="{{ pg.url }}" data-i18n-auto>{{ pg.title }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
+    {% if theme.config.footer_col3_links or (theme.config.footer_append_pages != false and pages) %}
+      <div class="foot-col">
+        {% if theme.config.footer_col3_title %}
+          <h3 class="foot-col__title" data-i18n-auto>{{ theme.config.footer_col3_title }}</h3>
+        {% endif %}
+        <ul class="foot-list">
+          {% if theme.config.footer_col3_links %}
+            {% for item in theme.config.footer_col3_links %}
+              {% if item.label and item.value %}
+                <li><a href="{{ item.value }}" data-i18n-auto>{{ item.label }}</a></li>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {% if theme.config.footer_append_pages != false %}
+            {% for pg in pages %}
+              <li><a href="{{ pg.url }}" data-i18n-auto>{{ pg.title }}</a></li>
+            {% endfor %}
+          {% endif %}
+        </ul>
+      </div>
+    {% endif %}
   </div>
 
   <div class="wrap foot-bottom">
-    <span>© {{ theme.config.brand_name | default(value=site.name) | default(value='v5ai.xin') }} · Powered by Bubo CMS &amp; Meridian Showcase</span>
+    {% if theme.config.footer_copyright %}
+      <span>{{ theme.config.footer_copyright }}</span>
+    {% else %}
+      <span>© {{ theme.config.brand_name | default(value=site.name) | default(value='v5ai.xin') }} · Powered by Bubo CMS &amp; Meridian Showcase</span>
+    {% endif %}
     {% if theme.config.icp_number %}
       {% if theme.config.icp_url %}
         <a class="foot-icp" href="{{ theme.config.icp_url }}" target="_blank" rel="noopener noreferrer">{{ theme.config.icp_number }}</a>

@@ -1,7 +1,7 @@
 {
   "id": "meridian-showcase",
   "name": "Meridian Showcase · 子午展台",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "spec_version": 1,
   "author": {
     "name": "v5ai Studio",
@@ -603,7 +603,7 @@
       ]
     },
     {
-      "group": "扩展板块与页脚",
+      "group": "扩展板块（Now 与交流区）",
       "fields": [
         {
           "key": "now_eyebrow",
@@ -650,12 +650,97 @@
           "label": "联系邮箱（可选）",
           "type": "text",
           "default": ""
-        },
+        }
+      ]
+    },
+    {
+      "group": "页脚配置",
+      "fields": [
         {
           "key": "footer_tagline",
-          "label": "页脚签名",
+          "label": "页脚品牌签名",
           "type": "text",
-          "default": "平常心 · 独立开发者 · AI 应用与原生工具创作者"
+          "default": "平常心 · 独立开发者 · AI 应用与原生工具创作者",
+          "help": "显示在页脚左侧品牌名称下方的简介文案；留空则隐藏。"
+        },
+        {
+          "key": "footer_brand_links",
+          "label": "页脚品牌区快捷链接",
+          "type": "list",
+          "help": "显示在页脚左侧签名下方的横向链接行（左侧为显示文字，右侧为链接地址，支持站内路径如 /rss.xml 或外部网址）；清空则隐藏。",
+          "default": [
+            { "label": "GitHub", "value": "https://github.com/zyw" },
+            { "label": "v5ai.xin", "value": "https://v5ai.xin" },
+            { "label": "RSS", "value": "/rss.xml" },
+            { "label": "Atom", "value": "/atom.xml" }
+          ]
+        },
+        {
+          "key": "footer_col1_title",
+          "label": "页脚第 1 栏标题",
+          "type": "text",
+          "default": "产品矩阵"
+        },
+        {
+          "key": "footer_col1_links",
+          "label": "页脚第 1 栏链接列表",
+          "type": "list",
+          "help": "左侧填写链接名称，右侧填写跳转地址；清空列表可隐藏该栏。",
+          "default": [
+            { "label": "白泽 Baize", "value": "https://baize.v5ai.xin" },
+            { "label": "苍鹭 Heron", "value": "https://heron.v5ai.xin" },
+            { "label": "翠鸟 Kingfisher", "value": "https://kingfisher.v5ai.xin" },
+            { "label": "轻推 Nudge", "value": "https://nudge.v5ai.xin" }
+          ]
+        },
+        {
+          "key": "footer_col2_title",
+          "label": "页脚第 2 栏标题",
+          "type": "text",
+          "default": "开源与工具"
+        },
+        {
+          "key": "footer_col2_links",
+          "label": "页脚第 2 栏链接列表",
+          "type": "list",
+          "help": "左侧填写链接名称，右侧填写跳转地址；清空列表可隐藏该栏。",
+          "default": [
+            { "label": "v5ai-nb", "value": "https://ai.v5ai.xin" },
+            { "label": "v5md", "value": "https://v5md.v5ai.xin" },
+            { "label": "V5notes", "value": "https://v5notes.v5ai.xin" },
+            { "label": "v5xs", "value": "https://v5xs.v5ai.xin" }
+          ]
+        },
+        {
+          "key": "footer_col3_title",
+          "label": "页脚第 3 栏标题",
+          "type": "text",
+          "default": "站内导航"
+        },
+        {
+          "key": "footer_col3_links",
+          "label": "页脚第 3 栏链接列表",
+          "type": "list",
+          "help": "左侧填写链接名称，右侧填写站内路径或外部地址；清空列表且关闭下方追加独立页面时隐藏该栏。",
+          "default": [
+            { "label": "愿景", "value": "/#vision" },
+            { "label": "项目", "value": "/projects/" },
+            { "label": "文章", "value": "/posts/" }
+          ]
+        },
+        {
+          "key": "footer_append_pages",
+          "label": "第 3 栏末尾自动追加独立页面",
+          "type": "boolean",
+          "default": true,
+          "help": "开启后，自动将 Bubo CMS 中已发布的独立页面（如「关于我」）追加到第 3 栏末尾。"
+        },
+        {
+          "key": "footer_copyright",
+          "label": "页脚版权文案（可选）",
+          "type": "text",
+          "default": "",
+          "help": "留空时默认显示「© 站点名称 · Powered by Bubo CMS & Meridian Showcase」。"
         },
         {
           "key": "icp_number",

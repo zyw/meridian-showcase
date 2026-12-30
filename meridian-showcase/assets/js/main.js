@@ -120,6 +120,9 @@
     '关于': 'About',
     '关于我': 'About',
     '个人官网': 'Personal Site',
+    '产品矩阵': 'Products',
+    '开源与工具': 'Open Source & Tools',
+    '站内导航': 'Navigation',
     '白泽 Baize': 'Baize',
     '苍鹭 Heron': 'Heron',
     '翠鸟 Kingfisher': 'Kingfisher',
@@ -649,4 +652,15 @@
       }
     });
   }
+
+  /* ========================================================================
+     External link handling for configurable footer links
+     ======================================================================== */
+  document.querySelectorAll('.site-foot a[href]').forEach(function (a) {
+    var href = (a.getAttribute('href') || '').trim();
+    if (/^https?:\/\//i.test(href) && !a.getAttribute('target')) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+    }
+  });
 })();

@@ -87,7 +87,7 @@ bubo-theme/
 ### 1. 上传并安装主题
 
 1. 登录 Bubo 管理后台：`https://bubo-admin.v5ai.xin/cms?tab=themes`。
-2. 点击 **上传主题**，选择 [dist/meridian-showcase-1.1.0.zip](./dist/meridian-showcase-1.1.0.zip)。
+2. 点击 **上传主题**，选择 [dist/meridian-showcase-1.1.1.zip](./dist/meridian-showcase-1.1.1.zip)。
 3. 上传时 Bubo 会自动校验 `theme.json`、SemVer 版本号及全部模板语法。
 
 ### 2. 上传 / 新增 Banner 与产品矩阵项
@@ -287,10 +287,17 @@ Bubo 后台会根据 `theme.json` 中的 `settings_schema` 自动渲染分组配
 | | `show_default_projects_fallback` | `boolean` | CMS 无项目时自动展示预置 8 产品 |
 | | `posts_eyebrow` / `posts_title` / `posts_subtitle` | `text` | 文章区标题组 |
 | | `posts_home_limit` | `number` | 首页展示文章数（默认 `6`） |
-| **扩展板块与页脚** | `now_eyebrow` / `now_title` / `now_status` | `text` / `textarea` | Now 板块内容 |
+| **扩展板块（Now 与交流区）** | `now_eyebrow` / `now_title` / `now_status` | `text` / `textarea` | Now 板块内容 |
 | | `now_metrics` | `list` | 生态指标卡片列表 |
 | | `cta_title` / `cta_subtitle` / `contact_email` | `text` / `textarea` | 底部交流区文案与联系邮箱 |
-| | `footer_tagline` / `icp_number` / `icp_url` | `text` | 页脚签名、备案号与备案跳转链接（默认 `https://beian.miit.gov.cn/`） |
+| **页脚配置** | `footer_tagline` | `text` | 页脚左侧品牌签名（留空隐藏） |
+| | `footer_brand_links` | `list` | 页脚品牌区横向快捷链接（如 GitHub / 官网 / RSS / Atom，清空隐藏） |
+| | `footer_col1_title` / `footer_col1_links` | `text` / `list` | 页脚第 1 栏标题与链接列表（默认「产品矩阵」，清空列表隐藏该栏） |
+| | `footer_col2_title` / `footer_col2_links` | `text` / `list` | 页脚第 2 栏标题与链接列表（默认「开源与工具」，清空列表隐藏该栏） |
+| | `footer_col3_title` / `footer_col3_links` | `text` / `list` | 页脚第 3 栏标题与链接列表（默认「站内导航」） |
+| | `footer_append_pages` | `boolean` | 是否在第 3 栏末尾自动追加 CMS 独立页面（默认 `true`） |
+| | `footer_copyright` | `text` | 页脚自定义版权文案（留空使用默认格式） |
+| | `icp_number` / `icp_url` | `text` | 页脚备案号与备案跳转链接（默认 `https://beian.miit.gov.cn/`） |
 
 ### 3. 模板全局上下文（Template Context）
 

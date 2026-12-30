@@ -47,7 +47,7 @@ bubo-theme/
 │   ├── preview-server.mjs             # Zero-dependency local preview server
 │   └── pack.mjs                       # Manifest validator & .zip packager
 ├── dist/
-│   └── meridian-showcase-1.0.3.zip    # Upload-ready Bubo CMS theme package
+│   └── meridian-showcase-1.1.1.zip    # Upload-ready Bubo CMS theme package
 └── meridian-showcase/                 # Standard Bubo CMS theme root
     ├── theme.json                     # Theme manifest & 81-field settings_schema
     ├── preview.svg                    # Theme cover preview (1200×750)
@@ -87,7 +87,7 @@ bubo-theme/
 ### 1. Install in Bubo CMS
 
 1. Open your Bubo Admin Console: `https://bubo-admin.v5ai.xin/cms?tab=themes`.
-2. Click **Upload Theme** and select [dist/meridian-showcase-1.0.3.zip](./dist/meridian-showcase-1.0.3.zip).
+2. Click **Upload Theme** and select [dist/meridian-showcase-1.1.1.zip](./dist/meridian-showcase-1.1.1.zip).
 3. Bubo automatically validates `theme.json`, SemVer versioning, and all template syntax.
 
 ### 2. Upload Product Banners & Reorder Slides
@@ -253,10 +253,17 @@ Bubo Admin dynamically renders settings forms from `settings_schema`. During SSG
 | | `show_default_projects_fallback` | `boolean` | Render default 8 products when CMS `projects` is empty |
 | | `posts_eyebrow` / `posts_title` / `posts_subtitle` | `text` | Blog section header |
 | | `posts_home_limit` | `number` | Max posts shown on homepage (default `6`) |
-| **Extra & Footer** | `now_eyebrow` / `now_title` / `now_status` | `text` / `textarea` | Current focus block |
+| **Extra Sections (Now & CTA)** | `now_eyebrow` / `now_title` / `now_status` | `text` / `textarea` | Current focus block |
 | | `now_metrics` | `list` | Ecosystem metric cards |
 | | `cta_title` / `cta_subtitle` / `contact_email` | `text` / `textarea` | Bottom contact CTA band |
-| | `footer_tagline` / `icp_number` | `text` | Footer bio & optional ICP record |
+| **Footer Settings** | `footer_tagline` | `text` | Footer brand tagline (empty to hide) |
+| | `footer_brand_links` | `list` | Brand quick links row (e.g. GitHub / Website / RSS / Atom) |
+| | `footer_col1_title` / `footer_col1_links` | `text` / `list` | Column 1 title & links (default: Products; empty list hides column) |
+| | `footer_col2_title` / `footer_col2_links` | `text` / `list` | Column 2 title & links (default: Open Source & Tools) |
+| | `footer_col3_title` / `footer_col3_links` | `text` / `list` | Column 3 title & links (default: Navigation) |
+| | `footer_append_pages` | `boolean` | Auto-append published CMS pages to Column 3 (default `true`) |
+| | `footer_copyright` | `text` | Custom footer copyright text (optional) |
+| | `icp_number` / `icp_url` | `text` | Optional ICP record number and link |
 
 ### 3. Template Context Variables
 
