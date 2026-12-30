@@ -14,12 +14,33 @@ import { createEngine, loadBaseContext, buildSearchIndex, buildRssXml } from './
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
+function loadDotEnvLocal() {
+  const envPath = path.join(ROOT_DIR, '.env.local');
+  if (!fs.existsSync(envPath)) return;
+  for (const rawLine of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eqIdx = line.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const key = line.slice(0, eqIdx).trim();
+    if (!key || process.env[key] !== undefined) continue;
+    let val = line.slice(eqIdx + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    process.env[key] = val;
+  }
+}
+
+loadDotEnvLocal();
+
 function parseArgs(argv) {
   const out = {
     theme: path.join(ROOT_DIR, 'meridian-showcase'),
     data: path.join(ROOT_DIR, 'preview-data.json'),
     out: path.join(ROOT_DIR, 'dist', 'site'),
     siteUrl: process.env.SITE_URL || '',
+    icpNumber: process.env.ICP_NUMBER || '',
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -27,6 +48,7 @@ function parseArgs(argv) {
     else if (a === '--data' && argv[i + 1]) out.data = path.resolve(argv[++i]);
     else if (a === '--out' && argv[i + 1]) out.out = path.resolve(argv[++i]);
     else if (a === '--site-url' && argv[i + 1]) out.siteUrl = argv[++i];
+    else if (a === '--icp' && argv[i + 1]) out.icpNumber = argv[++i];
   }
   return out;
 }
@@ -62,6 +84,7 @@ const { baseCtx, catMap, tagMap } = loadBaseContext({
   dataPath: OPTS.data,
   isPreview: false,
   siteUrl: OPTS.siteUrl,
+  icpNumber: OPTS.icpNumber,
 });
 
 // Clean previous static site output (without touching dist/*.zip)

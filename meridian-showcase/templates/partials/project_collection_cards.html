@@ -1,0 +1,73 @@
+{% if collections.products %}
+  {% for item in collections.products %}
+    {% if item.extra_data.enabled != false %}
+      <article class="project-card" id="proj-custom-{{ loop.index }}">
+        <div class="project-card__media">
+          {% if item.cover_url %}
+            <img
+              src="{{ item.cover_url }}"
+              alt="{{ item.title }}"
+              loading="lazy"
+              data-zoomable
+              data-caption="{{ item.title }}"
+            />
+          {% else %}
+            <div class="project-card__placeholder project-card__placeholder--{{ loop.index }}">
+              <span>{{ item.title }}</span>
+            </div>
+          {% endif %}
+          {% if theme.config.show_uptime_dot != false %}
+            <span class="status-chip {% if item.extra_data.online != false %}status-chip--up{% else %}status-chip--down{% endif %}">
+              <span class="status-dot" aria-hidden="true"></span>
+              {% if item.extra_data.online != false %}<span data-i18n="projects.online">{{ t(key='projects.online') }}</span>{% else %}<span data-i18n="projects.offline">{{ t(key='projects.offline') }}</span>{% endif %}
+            </span>
+          {% endif %}
+        </div>
+
+        <div class="project-card__body">
+          <div class="project-card__head">
+            {% if item.extra_data.logo_url %}
+              <img class="project-card__logo" src="{{ item.extra_data.logo_url }}" alt="" />
+            {% endif %}
+            <h3 class="project-card__title">
+              <a href="{{ item.extra_data.url | default(value='#') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ item.title }}</a>
+            </h3>
+            {% if item.extra_data.status %}
+              <span class="project-card__status">{{ item.extra_data.status }}</span>
+            {% endif %}
+          </div>
+
+          {% if item.summary %}
+            <p class="project-card__desc" data-i18n-auto>{{ item.summary }}</p>
+          {% endif %}
+
+          {% if item.extra_data.tags %}
+            <div class="project-card__tags">
+              {% for tag in item.extra_data.tags %}
+                <span class="tag-pill" data-i18n-auto>{{ tag }}</span>
+              {% endfor %}
+            </div>
+          {% elif item.extra_data.badge or item.extra_data.stack %}
+            <div class="project-card__tags">
+              {% if item.extra_data.badge %}
+                <span class="tag-pill" data-i18n-auto>{{ item.extra_data.badge }}</span>
+              {% endif %}
+              {% if item.extra_data.stack %}
+                <span class="tag-pill">{{ item.extra_data.stack }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <div class="project-card__foot">
+            <a class="project-link" href="{{ item.extra_data.url | default(value='#') }}" target="_blank" rel="noopener noreferrer">
+              {% if item.extra_data.domain %}{{ item.extra_data.domain }}{% elif item.extra_data.url %}{{ item.extra_data.url }}{% else %}<span data-i18n="projects.visit">{{ t(key='projects.visit') }}</span>{% endif %} <span aria-hidden="true">↗</span>
+            </a>
+            {% if item.extra_data.repo_url %}
+              <a class="project-repo" href="{{ item.extra_data.repo_url }}" target="_blank" rel="noopener noreferrer" data-i18n="projects.repo">{{ t(key='projects.repo') }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endif %}
+  {% endfor %}
+{% endif %}

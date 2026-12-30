@@ -26,6 +26,7 @@
     ]
   },
   "theme_overrides": {
+    "projects_merge_defaults": false,
     "banner_baize_image": "/preview-assets/banners/baize-banner.png",
     "banner_heron_image": "/preview-assets/banners/heron-banner.png",
     "banner_kingfisher_image": "/preview-assets/banners/kingfisher-banner.png",
@@ -33,7 +34,8 @@
     "banner_ai_image": "/preview-assets/banners/ai-banner.png",
     "banner_v5md_image": "/preview-assets/banners/v5md-banner.png",
     "banner_v5notes_image": "/preview-assets/banners/v5notes-banner.png",
-    "banner_v5xs_image": "/preview-assets/banners/v5xs-banner.png"
+    "banner_v5xs_image": "/preview-assets/banners/v5xs-banner.png",
+    "icp_number": "陕ICP备2025065775号-1"
   },
   "projects": [
     {
@@ -186,6 +188,8 @@
     }
   ],
   "collections": {
+    "banners": [],
+    "products": [],
     "friends": [
       {
         "title": "v5ai 主站",

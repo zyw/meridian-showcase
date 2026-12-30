@@ -58,7 +58,11 @@
   <div class="wrap foot-bottom">
     <span>© {{ theme.config.brand_name | default(value=site.name) | default(value='v5ai.xin') }} · Powered by Bubo CMS &amp; Meridian Showcase</span>
     {% if theme.config.icp_number %}
-      <span class="foot-icp">{{ theme.config.icp_number }}</span>
+      {% if theme.config.icp_url %}
+        <a class="foot-icp" href="{{ theme.config.icp_url }}" target="_blank" rel="noopener noreferrer">{{ theme.config.icp_number }}</a>
+      {% else %}
+        <span class="foot-icp">{{ theme.config.icp_number }}</span>
+      {% endif %}
     {% endif %}
   </div>
 </footer>

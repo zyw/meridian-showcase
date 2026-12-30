@@ -1,13 +1,13 @@
 {
   "id": "meridian-showcase",
   "name": "Meridian Showcase · 子午展台",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "spec_version": 1,
   "author": {
     "name": "v5ai Studio",
     "url": "https://v5ai.xin"
   },
-  "description": "面向独立开发者与多产品矩阵的旗舰个人官网主题：首屏与屏幕等宽的全幅产品滚动 Banner（支持后台上传各官网 Banner 图并拖拽调整顺序）、我正在做的事与愿景、项目封面矩阵、博客文章流与自定义扩展板块。",
+  "description": "面向独立开发者与多产品矩阵的旗舰个人官网主题：首屏与屏幕等宽的全幅产品滚动 Banner（支持通过自定义集合自由新增并上传 Banner 图、拖拽调整顺序）、我正在做的事与愿景、可扩展产品封面矩阵、博客文章流与自定义扩展板块。",
   "style": "light",
   "accent": "#2563EB",
   "layout": "meridian-showcase",
@@ -17,7 +17,7 @@
     "posts": true,
     "pages": true,
     "projects": true,
-    "collections": ["friends", "faq"],
+    "collections": ["banners", "products", "friends", "faq"],
     "feedback_widget": true
   },
   "settings_schema": [
@@ -147,9 +147,9 @@
       "fields": [
         {
           "key": "banner_slides",
-          "label": "产品官网 Banner 顺序与显隐",
+          "label": "预置产品 Banner 顺序与显隐",
           "type": "sections",
-          "help": "拖拽或点击上下箭头即可调整 8 个产品官网在首屏全幅 Banner 中的展示顺序，也可单独隐藏某一项。",
+          "help": "拖拽或点击上下箭头调整预置 8 个产品在首屏全幅 Banner 中的展示顺序，也可单独隐藏某一项。如需新增更多 Banner，请在 Bubo CMS 后台「自定义集合 → banners」中添加条目。",
           "default": [
             { "id": "baize", "label": "白泽 Baize · baize.v5ai.xin", "enabled": true },
             { "id": "heron", "label": "苍鹭 Heron · heron.v5ai.xin", "enabled": true },
@@ -159,6 +159,18 @@
             { "id": "v5md", "label": "v5md · v5md.v5ai.xin", "enabled": true },
             { "id": "v5notes", "label": "V5notes · v5notes.v5ai.xin", "enabled": true },
             { "id": "v5xs", "label": "v5xs · v5xs.v5ai.xin", "enabled": true }
+          ]
+        },
+        {
+          "key": "banner_custom_position",
+          "label": "新增 Banner 展示位置",
+          "type": "select",
+          "default": "after",
+          "help": "控制在 Bubo CMS「自定义集合 → banners」中新增的 Banner 与预置 8 项的合并展示方式。",
+          "options": [
+            { "label": "追加在预置 Banner 之后（合并展示）", "value": "after" },
+            { "label": "优先展示在预置 Banner 之前（合并展示）", "value": "before" },
+            { "label": "仅展示新增 Banner（有新增时隐藏预置项）", "value": "only_custom" }
           ]
         }
       ]
@@ -538,11 +550,29 @@
           ]
         },
         {
-          "key": "show_default_projects_fallback",
-          "label": "CMS 无项目时展示默认 8 产品",
+          "key": "projects_merge_defaults",
+          "label": "新增产品与预置 8 产品合并展示",
           "type": "boolean",
           "default": true,
-          "help": "当 CMS 作品集尚未录入数据时，自动复用上方 8 个产品的封面、简介与官网链接填充项目区。"
+          "help": "开启后，在 Bubo CMS「作品集（projects）」或「自定义集合 → products」中新增的产品会与预置 8 产品一起展示；关闭后，存在自定义项目时仅展示自定义项目。"
+        },
+        {
+          "key": "projects_custom_position",
+          "label": "新增产品展示位置",
+          "type": "select",
+          "default": "after",
+          "help": "合并展示时，控制 CMS 作品集与自定义集合中新增产品的排列位置。",
+          "options": [
+            { "label": "追加在预置产品之后", "value": "after" },
+            { "label": "优先展示在预置产品之前", "value": "before" }
+          ]
+        },
+        {
+          "key": "show_default_projects_fallback",
+          "label": "CMS 无项目时展示预置 8 产品",
+          "type": "boolean",
+          "default": true,
+          "help": "当 CMS 作品集与自定义集合 products 均未录入数据时，自动复用预置 8 个产品填充项目区。"
         },
         {
           "key": "posts_eyebrow",
@@ -632,6 +662,13 @@
           "label": "页脚备案号（可选）",
           "type": "text",
           "default": ""
+        },
+        {
+          "key": "icp_url",
+          "label": "备案号跳转链接（可选）",
+          "type": "text",
+          "default": "https://beian.miit.gov.cn/",
+          "help": "填写备案号后生效，默认指向工信部政务服务平台；留空则仅展示纯文本。"
         }
       ]
     }

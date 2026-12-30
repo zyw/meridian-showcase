@@ -1,0 +1,50 @@
+{% if collections.banners %}
+  {% for item in collections.banners %}
+    {% if item.extra_data.enabled != false %}
+      <article class="banner-slide banner-slide--custom banner-slide--custom-{{ loop.index }}" data-slide-id="custom-{{ loop.index }}" data-slide-label="{{ item.title | default(value='Featured') }}">
+        {% if item.cover_url %}
+          <img class="banner-slide__bg" src="{{ item.cover_url }}" alt="{{ item.title }}" />
+        {% else %}
+          <div class="banner-slide__art" aria-hidden="true">
+            <div class="art-grid"></div>
+            <div class="art-orb art-orb--a"></div>
+            <div class="art-orb art-orb--b"></div>
+            <span class="art-glyph">{{ item.extra_data.domain | default(value=item.title) }}</span>
+          </div>
+        {% endif %}
+        <div class="banner-slide__scrim"></div>
+        <div class="wrap banner-slide__inner">
+          <div class="banner-slide__content">
+            {% if item.extra_data.badge or item.extra_data.domain %}
+              <div class="banner-slide__meta">
+                {% if item.extra_data.badge %}
+                  <span class="banner-badge" data-i18n-auto>{{ item.extra_data.badge }}</span>
+                {% endif %}
+                {% if item.extra_data.domain %}
+                  <span class="banner-domain">{{ item.extra_data.domain }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
+            <h2 class="banner-slide__title" data-i18n-auto>{{ item.title }}</h2>
+            {% if item.summary %}
+              <p class="banner-slide__desc" data-i18n-auto>{{ item.summary }}</p>
+            {% endif %}
+            <div class="banner-slide__actions">
+              {% if item.extra_data.url %}
+                <a class="btn btn--primary" href="{{ item.extra_data.url }}" target="_blank" rel="noopener noreferrer">
+                  {% if item.extra_data.cta_label %}
+                    <span data-i18n-auto>{{ item.extra_data.cta_label }}</span>
+                  {% else %}
+                    <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  {% endif %}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              {% endif %}
+              <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    {% endif %}
+  {% endfor %}
+{% endif %}

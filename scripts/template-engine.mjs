@@ -499,7 +499,7 @@ export function createEngine(themeDir) {
   };
 }
 
-export function loadBaseContext({ themeDir, dataPath, isPreview = false, siteUrl = '' }) {
+export function loadBaseContext({ themeDir, dataPath, isPreview = false, siteUrl = '', icpNumber = '' }) {
   const manifest = JSON.parse(fs.readFileSync(path.join(themeDir, 'theme.json'), 'utf8'));
   const mock = dataPath && fs.existsSync(dataPath)
     ? JSON.parse(fs.readFileSync(dataPath, 'utf8'))
@@ -515,6 +515,9 @@ export function loadBaseContext({ themeDir, dataPath, isPreview = false, siteUrl
     }
   }
   Object.assign(config, mock.theme_overrides || {});
+  if (typeof icpNumber === 'string' && icpNumber.trim()) {
+    config.icp_number = icpNumber.trim();
+  }
 
   const posts = (mock.posts || []).map((p) => ({
     ...p,

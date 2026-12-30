@@ -1,0 +1,82 @@
+{% if projects %}
+  {% for p in projects %}
+    <article class="project-card" id="proj-{{ p.slug | default(value=loop.index) }}">
+      <div class="project-card__media">
+        {% if p.cover_url or p.icon_url %}
+          <img
+            src="{{ p.cover_url | default(value=p.icon_url) }}"
+            alt="{{ p.name }}"
+            loading="lazy"
+            data-zoomable
+            data-caption="{{ p.name }}"
+          />
+        {% elif p.slug == 'baize' %}
+          <img src="{{ asset(path='images/covers/baize-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+        {% elif p.slug == 'heron' %}
+          <img src="{{ asset(path='images/covers/heron-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+        {% elif p.slug == 'kingfisher' %}
+          <img src="{{ asset(path='images/covers/kingfisher-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+        {% elif p.slug == 'nudge' %}
+          <img src="{{ asset(path='images/covers/nudge-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+        {% elif p.slug == 'v5ai-nb' or p.slug == 'ai' %}
+          <img src="{{ asset(path='images/covers/ai-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+        {% elif p.slug == 'v5md' %}
+          <img src="{{ asset(path='images/covers/v5md-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+        {% elif p.slug == 'v5notes' %}
+          <img src="{{ asset(path='images/covers/v5notes-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+        {% elif p.slug == 'v5xs' %}
+          <img src="{{ asset(path='images/covers/v5xs-cover.webp') }}" alt="{{ p.name }}" loading="lazy" data-zoomable data-caption="{{ p.name }}" />
+        {% else %}
+          <div class="project-card__placeholder project-card__placeholder--{{ loop.index }}">
+            <span>{{ p.name }}</span>
+          </div>
+        {% endif %}
+        {% if theme.config.show_uptime_dot != false %}
+          <span class="status-chip {% if p.online != false %}status-chip--up{% else %}status-chip--down{% endif %}">
+            <span class="status-dot" aria-hidden="true"></span>
+            {% if p.online != false %}<span data-i18n="projects.online">{{ t(key='projects.online') }}</span>{% else %}<span data-i18n="projects.offline">{{ t(key='projects.offline') }}</span>{% endif %}
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="project-card__body">
+        <div class="project-card__head">
+          {% if p.logo_url %}
+            <img class="project-card__logo" src="{{ p.logo_url }}" alt="" />
+          {% endif %}
+          <h3 class="project-card__title">
+            <a href="{{ p.url | default(value='#') }}" target="_blank" rel="noopener noreferrer" data-i18n-auto>{{ p.name }}</a>
+          </h3>
+          {% if p.status %}
+            <span class="project-card__status">{{ p.status }}</span>
+          {% endif %}
+        </div>
+
+        {% if p.description %}
+          <p class="project-card__desc" data-i18n-auto>{{ p.description }}</p>
+        {% endif %}
+
+        {% if p.tags %}
+          <div class="project-card__tags">
+            {% for tag in p.tags %}
+              <span class="tag-pill" data-i18n-auto>{{ tag }}</span>
+            {% endfor %}
+          </div>
+        {% elif p.stack %}
+          <div class="project-card__tags">
+            <span class="tag-pill">{{ p.stack }}</span>
+          </div>
+        {% endif %}
+
+        <div class="project-card__foot">
+          <a class="project-link" href="{{ p.url | default(value='#') }}" target="_blank" rel="noopener noreferrer">
+            {% if p.url %}{{ p.url }}{% else %}<span data-i18n="projects.visit">{{ t(key='projects.visit') }}</span>{% endif %} <span aria-hidden="true">↗</span>
+          </a>
+          {% if p.repo_url %}
+            <a class="project-repo" href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer" data-i18n="projects.repo">{{ t(key='projects.repo') }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+{% endif %}

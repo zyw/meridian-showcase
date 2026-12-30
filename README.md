@@ -87,14 +87,19 @@ bubo-theme/
 ### 1. 上传并安装主题
 
 1. 登录 Bubo 管理后台：`https://bubo-admin.v5ai.xin/cms?tab=themes`。
-2. 点击 **上传主题**，选择 [dist/meridian-showcase-1.0.3.zip](./dist/meridian-showcase-1.0.3.zip)。
+2. 点击 **上传主题**，选择 [dist/meridian-showcase-1.1.0.zip](./dist/meridian-showcase-1.1.0.zip)。
 3. 上传时 Bubo 会自动校验 `theme.json`、SemVer 版本号及全部模板语法。
 
-### 2. 上传各产品官网 Banner 图并调整顺序
+### 2. 上传 / 新增 Banner 与产品矩阵项
 
-1. 在主题卡片上点击 **配置**。
-2. **调整 Banner 顺序与显隐**：展开 **「首屏滚动 Banner 排序」**，通过 `banner_slides` 拖拽手柄或 `↑ / ↓` 按钮调整 8 个产品的展示顺序，关闭开关即可隐藏某一项。
-3. **上传 Banner 图与修改文案**：展开 **「Banner 素材（1-4）」** 与 **「Banner 素材（5-8）」**，点击对应产品的 **选择图片** 直接从 CMS 媒体库上传或挑选宽屏图（建议 `1920×800` 及以上），并可修改标题、标签、简介与官网 URL。
+1. **新增自定义 Banner**：进入 Bubo 后台 **「自定义集合 → `banners`」**，点击新建条目即可无限添加 Banner（默认与预置 8 项合并展示，可在主题配置「新增 Banner 展示位置」中切换追加在后、置顶在前或仅展示新增项）：
+   - `title`：Banner 主标题
+   - `summary`：Banner 简介
+   - `cover_url`：Banner 宽屏图（媒体库直传，建议 `1920×800` 以上；留空展示内置渐变艺术画布）
+   - `extra_data`：`{ "url": "https://...", "badge": "定位标签", "domain": "example.v5ai.xin", "cta_label": "访问官网", "enabled": true }`
+2. **新增产品矩阵卡片**：进入 Bubo 后台 **「作品集（`projects`）」** 或 **「自定义集合 → `products`」** 新增产品条目，默认与预置 8 个产品合并展示（可在主题配置中通过 `projects_merge_defaults` 与 `projects_custom_position` 调整合并方式和排列位置）：
+   - 若使用 `collections.products`：`title`（产品名）、`summary`（简介）、`cover_url`（`16:10` 封面图）、`extra_data`（`url` / `domain` / `repo_url` / `tags` / `badge` / `stack` / `status` / `online` / `enabled`）
+3. **调整预置 8 项 Banner 顺序与素材**：在主题卡片点击 **配置**，展开 **「首屏滚动 Banner 排序」** 拖拽排序或隐藏某一项；展开 **「Banner 素材（1-4 / 5-8）」** 替换图片与文案。
 
 ### 3. 修改个人愿景、链接与板块顺序
 
@@ -260,7 +265,8 @@ Bubo 后台会根据 `theme.json` 中的 `settings_schema` 自动渲染分组配
 | | `banner_interval` | `number` | `5500`（2500–15000 ms） |
 | | `show_uptime_dot` | `boolean` | `true`（控制项目卡片在线状态绿点） |
 | | `custom_css` | `code` | 自定义覆盖 CSS |
-| **Banner 排序** | `banner_slides` | `sections` | 8 个产品 ID：`baize`, `heron`, `kingfisher`, `nudge`, `ai`, `v5md`, `v5notes`, `v5xs` |
+| **Banner 排序** | `banner_slides` | `sections` | 预置 8 个产品 ID：`baize`, `heron`, `kingfisher`, `nudge`, `ai`, `v5md`, `v5notes`, `v5xs` |
+| | `banner_custom_position` | `select` | `after` / `before` / `only_custom`（控制 `collections.banners` 合并方式） |
 | **Banner 素材（×8）** | `banner_<id>_image` | `image` | 对应产品全幅 Banner 图（留空显示艺术画布） |
 | | `banner_<id>_title` | `text` | 产品主标题 |
 | | `banner_<id>_badge` | `text` | 产品定位标签 |
@@ -274,13 +280,15 @@ Bubo 后台会根据 `theme.json` 中的 `settings_schema` 自动渲染分组配
 | | `about_pillars` | `list` | 工程理念与路线图支柱数组 |
 | **项目与文章区** | `projects_eyebrow` / `projects_title` / `projects_subtitle` | `text` | 项目区标题组 |
 | | `project_columns` | `select` | `2` / `3` / `4` 列 |
-| | `show_default_projects_fallback` | `boolean` | CMS 无项目时自动展示默认 8 产品 |
+| | `projects_merge_defaults` | `boolean` | 开启后，CMS `projects` / `collections.products` 与预置 8 产品合并展示（默认 `true`） |
+| | `projects_custom_position` | `select` | `after` / `before`（合并时新增产品的排列位置） |
+| | `show_default_projects_fallback` | `boolean` | CMS 无项目时自动展示预置 8 产品 |
 | | `posts_eyebrow` / `posts_title` / `posts_subtitle` | `text` | 文章区标题组 |
 | | `posts_home_limit` | `number` | 首页展示文章数（默认 `6`） |
 | **扩展板块与页脚** | `now_eyebrow` / `now_title` / `now_status` | `text` / `textarea` | Now 板块内容 |
 | | `now_metrics` | `list` | 生态指标卡片列表 |
 | | `cta_title` / `cta_subtitle` / `contact_email` | `text` / `textarea` | 底部交流区文案与联系邮箱 |
-| | `footer_tagline` / `icp_number` | `text` | 页脚签名与备案号 |
+| | `footer_tagline` / `icp_number` / `icp_url` | `text` | 页脚签名、备案号与备案跳转链接（默认 `https://beian.miit.gov.cn/`） |
 
 ### 3. 模板全局上下文（Template Context）
 

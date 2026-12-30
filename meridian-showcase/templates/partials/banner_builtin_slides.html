@@ -1,0 +1,183 @@
+{% if theme.config.banner_slides %}
+  {% for slide in theme.config.banner_slides %}
+    {% if slide.enabled != false %}
+      {% if slide.id == 'baize' %}
+        <article class="banner-slide banner-slide--baize" data-slide-id="baize" data-slide-label="{{ theme.config.banner_baize_title | default(value='白泽 Baize') }}">
+          <img class="banner-slide__bg" src="{% if theme.config.banner_baize_image %}{{ theme.config.banner_baize_image }}{% else %}{{ asset(path='images/banners/baize-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_baize_title | default(value='白泽 Baize') }}" />
+          <div class="banner-slide__scrim"></div>
+          <div class="wrap banner-slide__inner">
+            <div class="banner-slide__content">
+              <div class="banner-slide__meta">
+                <span class="banner-badge" data-i18n-auto>{{ theme.config.banner_baize_badge | default(value='多语言 Agent 运行时平台') }}</span>
+                <span class="banner-domain">baize.v5ai.xin</span>
+              </div>
+              <h2 class="banner-slide__title" data-i18n-auto>{{ theme.config.banner_baize_title | default(value='白泽 · Baize') }}</h2>
+              <p class="banner-slide__desc" data-i18n-auto>{{ theme.config.banner_baize_subtitle }}</p>
+              <div class="banner-slide__actions">
+                <a class="btn btn--primary" href="{{ theme.config.banner_baize_url | default(value='https://baize.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% elif slide.id == 'heron' %}
+        <article class="banner-slide banner-slide--heron" data-slide-id="heron" data-slide-label="{{ theme.config.banner_heron_title | default(value='苍鹭 Heron') }}">
+          <img class="banner-slide__bg" src="{% if theme.config.banner_heron_image %}{{ theme.config.banner_heron_image }}{% else %}{{ asset(path='images/banners/heron-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_heron_title | default(value='苍鹭 Heron') }}" />
+          <div class="banner-slide__scrim"></div>
+          <div class="wrap banner-slide__inner">
+            <div class="banner-slide__content">
+              <div class="banner-slide__meta">
+                <span class="banner-badge" data-i18n-auto>{{ theme.config.banner_heron_badge | default(value='Agent Skill 资产管理') }}</span>
+                <span class="banner-domain">heron.v5ai.xin</span>
+              </div>
+              <h2 class="banner-slide__title" data-i18n-auto>{{ theme.config.banner_heron_title | default(value='苍鹭 · Heron') }}</h2>
+              <p class="banner-slide__desc" data-i18n-auto>{{ theme.config.banner_heron_subtitle }}</p>
+              <div class="banner-slide__actions">
+                <a class="btn btn--primary" href="{{ theme.config.banner_heron_url | default(value='https://heron.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% elif slide.id == 'kingfisher' %}
+        <article class="banner-slide banner-slide--kingfisher" data-slide-id="kingfisher" data-slide-label="{{ theme.config.banner_kingfisher_title | default(value='翠鸟 Kingfisher') }}">
+          <img class="banner-slide__bg" src="{% if theme.config.banner_kingfisher_image %}{{ theme.config.banner_kingfisher_image }}{% else %}{{ asset(path='images/banners/kingfisher-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_kingfisher_title | default(value='翠鸟 Kingfisher') }}" />
+          <div class="banner-slide__scrim"></div>
+          <div class="wrap banner-slide__inner">
+            <div class="banner-slide__content">
+              <div class="banner-slide__meta">
+                <span class="banner-badge" data-i18n-auto>{{ theme.config.banner_kingfisher_badge | default(value='跨平台原生桌面套件') }}</span>
+                <span class="banner-domain">kingfisher.v5ai.xin</span>
+              </div>
+              <h2 class="banner-slide__title" data-i18n-auto>{{ theme.config.banner_kingfisher_title | default(value='翠鸟 · Kingfisher') }}</h2>
+              <p class="banner-slide__desc" data-i18n-auto>{{ theme.config.banner_kingfisher_subtitle }}</p>
+              <div class="banner-slide__actions">
+                <a class="btn btn--primary" href="{{ theme.config.banner_kingfisher_url | default(value='https://kingfisher.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% elif slide.id == 'nudge' %}
+        <article class="banner-slide banner-slide--nudge" data-slide-id="nudge" data-slide-label="{{ theme.config.banner_nudge_title | default(value='轻推 Nudge') }}">
+          <img class="banner-slide__bg" src="{% if theme.config.banner_nudge_image %}{{ theme.config.banner_nudge_image }}{% else %}{{ asset(path='images/banners/nudge-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_nudge_title | default(value='轻推 Nudge') }}" />
+          <div class="banner-slide__scrim"></div>
+          <div class="wrap banner-slide__inner">
+            <div class="banner-slide__content">
+              <div class="banner-slide__meta">
+                <span class="banner-badge" data-i18n-auto>{{ theme.config.banner_nudge_badge | default(value='原生轻量提醒应用') }}</span>
+                <span class="banner-domain">nudge.v5ai.xin</span>
+              </div>
+              <h2 class="banner-slide__title" data-i18n-auto>{{ theme.config.banner_nudge_title | default(value='轻推 · Nudge') }}</h2>
+              <p class="banner-slide__desc" data-i18n-auto>{{ theme.config.banner_nudge_subtitle }}</p>
+              <div class="banner-slide__actions">
+                <a class="btn btn--primary" href="{{ theme.config.banner_nudge_url | default(value='https://nudge.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% elif slide.id == 'ai' %}
+        <article class="banner-slide banner-slide--ai" data-slide-id="ai" data-slide-label="{{ theme.config.banner_ai_title | default(value='v5ai-nb') }}">
+          <img class="banner-slide__bg" src="{% if theme.config.banner_ai_image %}{{ theme.config.banner_ai_image }}{% else %}{{ asset(path='images/banners/ai-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_ai_title | default(value='v5ai-nb') }}" />
+          <div class="banner-slide__scrim"></div>
+          <div class="wrap banner-slide__inner">
+            <div class="banner-slide__content">
+              <div class="banner-slide__meta">
+                <span class="banner-badge" data-i18n-auto>{{ theme.config.banner_ai_badge | default(value='开源 AI 应用平台') }}</span>
+                <span class="banner-domain">ai.v5ai.xin</span>
+              </div>
+              <h2 class="banner-slide__title" data-i18n-auto>{{ theme.config.banner_ai_title | default(value='v5ai-nb · AI 平台') }}</h2>
+              <p class="banner-slide__desc" data-i18n-auto>{{ theme.config.banner_ai_subtitle }}</p>
+              <div class="banner-slide__actions">
+                <a class="btn btn--primary" href="{{ theme.config.banner_ai_url | default(value='https://ai.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% elif slide.id == 'v5md' %}
+        <article class="banner-slide banner-slide--v5md" data-slide-id="v5md" data-slide-label="{{ theme.config.banner_v5md_title | default(value='v5md') }}">
+          <img class="banner-slide__bg" src="{% if theme.config.banner_v5md_image %}{{ theme.config.banner_v5md_image }}{% else %}{{ asset(path='images/banners/v5md-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_v5md_title | default(value='v5md') }}" />
+          <div class="banner-slide__scrim"></div>
+          <div class="wrap banner-slide__inner">
+            <div class="banner-slide__content">
+              <div class="banner-slide__meta">
+                <span class="banner-badge" data-i18n-auto>{{ theme.config.banner_v5md_badge | default(value='所见即所得 Markdown') }}</span>
+                <span class="banner-domain">v5md.v5ai.xin</span>
+              </div>
+              <h2 class="banner-slide__title" data-i18n-auto>{{ theme.config.banner_v5md_title | default(value='v5md · 编辑器') }}</h2>
+              <p class="banner-slide__desc" data-i18n-auto>{{ theme.config.banner_v5md_subtitle }}</p>
+              <div class="banner-slide__actions">
+                <a class="btn btn--primary" href="{{ theme.config.banner_v5md_url | default(value='https://v5md.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% elif slide.id == 'v5notes' %}
+        <article class="banner-slide banner-slide--v5notes" data-slide-id="v5notes" data-slide-label="{{ theme.config.banner_v5notes_title | default(value='V5notes') }}">
+          <img class="banner-slide__bg" src="{% if theme.config.banner_v5notes_image %}{{ theme.config.banner_v5notes_image }}{% else %}{{ asset(path='images/banners/v5notes-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_v5notes_title | default(value='V5notes') }}" />
+          <div class="banner-slide__scrim"></div>
+          <div class="wrap banner-slide__inner">
+            <div class="banner-slide__content">
+              <div class="banner-slide__meta">
+                <span class="banner-badge" data-i18n-auto>{{ theme.config.banner_v5notes_badge | default(value='私有部署 Markdown 笔记') }}</span>
+                <span class="banner-domain">v5notes.v5ai.xin</span>
+              </div>
+              <h2 class="banner-slide__title" data-i18n-auto>{{ theme.config.banner_v5notes_title | default(value='V5notes · 云笔记') }}</h2>
+              <p class="banner-slide__desc" data-i18n-auto>{{ theme.config.banner_v5notes_subtitle }}</p>
+              <div class="banner-slide__actions">
+                <a class="btn btn--primary" href="{{ theme.config.banner_v5notes_url | default(value='https://v5notes.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% elif slide.id == 'v5xs' %}
+        <article class="banner-slide banner-slide--v5xs" data-slide-id="v5xs" data-slide-label="{{ theme.config.banner_v5xs_title | default(value='v5xs') }}">
+          <img class="banner-slide__bg" src="{% if theme.config.banner_v5xs_image %}{{ theme.config.banner_v5xs_image }}{% else %}{{ asset(path='images/banners/v5xs-banner.webp') }}{% endif %}" alt="{{ theme.config.banner_v5xs_title | default(value='v5xs') }}" />
+          <div class="banner-slide__scrim"></div>
+          <div class="wrap banner-slide__inner">
+            <div class="banner-slide__content">
+              <div class="banner-slide__meta">
+                <span class="banner-badge" data-i18n-auto>{{ theme.config.banner_v5xs_badge | default(value='macOS 菜单栏系统监控') }}</span>
+                <span class="banner-domain">v5xs.v5ai.xin</span>
+              </div>
+              <h2 class="banner-slide__title" data-i18n-auto>{{ theme.config.banner_v5xs_title | default(value='v5xs for macOS') }}</h2>
+              <p class="banner-slide__desc" data-i18n-auto>{{ theme.config.banner_v5xs_subtitle }}</p>
+              <div class="banner-slide__actions">
+                <a class="btn btn--primary" href="{{ theme.config.banner_v5xs_url | default(value='https://v5xs.v5ai.xin') }}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="banner.visit">{{ t(key='banner.visit') }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost" href="#projects" data-i18n="banner.explore_all">{{ t(key='banner.explore_all') }}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
