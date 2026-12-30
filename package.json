@@ -14,5 +14,8 @@
     "endpoint": "https://bubo-admin.v5ai.xin",
     "site": "v5ai_website",
     "dir": "dist/site"
+  },
+  "devDependencies": {
+    "@v5ai/bubo-deploy": "^0.1.2"
   }
 }
