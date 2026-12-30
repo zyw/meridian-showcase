@@ -193,6 +193,28 @@ node scripts/preview-server.mjs \
 npm run pack
 ```
 
+### 静态站点构建与一键部署
+
+如需直接将当前主题与 [preview-data.json](./preview-data.json) 构建为独立静态站点并发布到 Bubo：
+
+1. 参考 [.env.local.example](./.env.local.example) 在仓库根目录创建 `.env.local` 并配置 `BUBO_TOKEN`（`.env.local` 已被 `.gitignore` 忽略）：
+
+```bash
+cp .env.local.example .env.local
+```
+
+2. 仅本地构建静态站点（产物输出至 `dist/site/`，不影响 `dist/*.zip`）：
+
+```bash
+pnpm run build
+```
+
+3. 构建并调用 `bubo-deploy` 一键发布（配置位于 `package.json` 的 `bubo` 字段，指向 `v5ai_website`）：
+
+```bash
+pnpm run deploy
+```
+
 若使用 Bubo 官方部署工具，也可配合 `@v5ai/bubo-deploy`：
 
 ```bash

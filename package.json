@@ -6,6 +6,13 @@
   "description": "Local preview server & bundler for Bubo CMS theme Meridian Showcase",
   "scripts": {
     "preview": "node scripts/preview-server.mjs",
-    "pack": "node scripts/pack.mjs"
+    "pack": "node scripts/pack.mjs",
+    "build": "node scripts/build.mjs",
+    "deploy": "node scripts/build.mjs && bubo-deploy"
+  },
+  "bubo": {
+    "endpoint": "https://bubo-admin.v5ai.xin",
+    "site": "v5ai_website",
+    "dir": "dist/site"
   }
 }
