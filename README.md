@@ -198,26 +198,28 @@ node scripts/preview-server.mjs \
 npm run pack
 ```
 
-### 静态站点构建与一键部署
+### 主题一键推送与静态构建
 
-如需直接将当前主题与正式站数据 [site-data.json](./site-data.json) 构建为独立静态站点并发布到 Bubo（本地测试文章仅保留在 [preview-data.json](./preview-data.json) 中，`build.mjs` 默认拦截含 `_is_preview: true` 的测试数据）：
+本仓库为 **Bubo CMS 主题**，文章、作品集与自定义集合均由 Bubo CMS 后台管理：
 
-1. 参考 [.env.local.example](./.env.local.example) 在仓库根目录创建 `.env.local` 并配置 `BUBO_TOKEN`（`.env.local` 已被 `.gitignore` 忽略）：
+1. 参考 [.env.local.example](./.env.local.example) 在仓库根目录创建 `.env.local` 并配置管理员 JWT（`BUBO_TOKEN`，`.env.local` 已被 `.gitignore` 忽略）：
 
 ```bash
 cp .env.local.example .env.local
 ```
 
-2. 仅本地构建静态站点（产物输出至 `dist/site/`，不影响 `dist/*.zip`）：
-
-```bash
-pnpm run build
-```
-
-3. 构建并调用 `bubo-deploy` 一键发布（配置位于 `package.json` 的 `bubo` 字段，指向 `v5ai_website`）：
+2. 一键打包并推送主题到 Bubo CMS 后台（执行 `pack` + `bubo-deploy theme push`，**不会覆盖线上 CMS 站点内容**）：
 
 ```bash
 pnpm run deploy
+```
+
+推送完成后，在 Bubo CMS 后台「CMS 内容工作台」点击右上角 **「生成并发布 (SSG)」**，即可用最新主题渲染后台真实文章并上线。
+
+3. 如仅需本地离线构建纯静态产物（输出至 `dist/site/`，基于 [site-data.json](./site-data.json)，默认拦截含 `_is_preview: true` 的 [preview-data.json](./preview-data.json)）：
+
+```bash
+pnpm run build
 ```
 
 若使用 Bubo 官方部署工具，也可配合 `@v5ai/bubo-deploy`：

@@ -8,12 +8,11 @@
     "preview": "node scripts/preview-server.mjs",
     "pack": "node scripts/pack.mjs",
     "build": "node scripts/build.mjs",
-    "deploy": "node scripts/build.mjs && bubo-deploy"
+    "deploy": "node scripts/deploy-theme.mjs"
   },
   "bubo": {
     "endpoint": "https://bubo-admin.v5ai.xin",
-    "site": "v5ai_website",
-    "dir": "dist/site"
+    "site": "v5ai_website"
   },
   "devDependencies": {
     "@v5ai/bubo-deploy": "^0.1.2"
