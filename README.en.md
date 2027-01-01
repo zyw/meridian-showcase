@@ -4,7 +4,7 @@
 
 **A flagship personal portal & multi-product showcase theme for [Bubo CMS](https://v5ai.xin)**
 
-[![Version](https://img.shields.io/badge/version-1.1.1-2563EB?style=flat-square)](./meridian-showcase/theme.json)
+[![Version](https://img.shields.io/badge/version-1.1.2-2563EB?style=flat-square)](./meridian-showcase/theme.json)
 [![Bubo Spec](https://img.shields.io/badge/Bubo%20CMS%20Spec-v1-0EA5E9?style=flat-square)](./meridian-showcase/theme.json)
 [![Settings](https://img.shields.io/badge/settings-97%20fields-6366F1?style=flat-square)](#2-themeconfig-reference)
 [![i18n](https://img.shields.io/badge/i18n-zh--CN%20%7C%20en--US-10B981?style=flat-square)](./meridian-showcase/locales)
@@ -33,7 +33,7 @@ It leads with a **100% full-viewport-width product carousel banner**, followed b
 ## ✨ Key Features
 
 - **Edge-to-Edge Hero Banner Carousel**: Full-viewport-width showcase with autoplay, pause-on-hover, prev/next arrows, touch swipe, keyboard navigation, and a bottom product dock. Replace artwork via Bubo's Media Library or add unlimited slides via the `banners` custom collection.
-- **8 Pre-Populated Flagship Products**: Ready-to-use metadata and built-in WebP banners/covers for `baize.v5ai.xin`, `heron.v5ai.xin`, `kingfisher.v5ai.xin`, `nudge.v5ai.xin`, `ai.v5ai.xin`, `v5md.v5ai.xin`, `v5notes.v5ai.xin`, and `v5xs.v5ai.xin`, with flexible merge/override support for CMS `projects` and `collections.products`.
+- **8 Pre-Populated Flagship Products**: Ready-to-use metadata and built-in WebP banners/covers for `baize.v5ai.xin`, `heron.v5ai.xin`, `kingfisher.v5ai.xin`, `nudge.v5ai.xin`, `v5ai-nb.v5ai.xin`, `v5md.v5ai.xin`, `v5notes.v5ai.xin`, and `v5xs.v5ai.xin`, with flexible merge/override support for CMS `projects` and `collections.products`.
 - **Rich Visual Configuration (9 Groups · 97 Fields)**: Customize brand logo & domain pill, light/dark/auto mode, accent color, homepage section order, banner order & artwork, mission/vision manifesto, blog feed, Now metrics, and multi-column footer links.
 - **Native Bubo CMS Integration**: Supports Uptime status dots, dynamic navigation, standalone pages, category/tag archives, article TOC, reading progress bar, zero-backend `⌘K / Ctrl+K` instant search (`/search.json`), image lightbox, RSS/Atom feeds, and Bubo's path-isolated feedback widget.
 - **Bilingual & Lightweight Tooling**: Ships with `zh-CN` / `en-US` localization plus a zero-runtime-dependency Node.js preview server, static site builder, `.zip` packager, and one-command CMS theme push.
@@ -47,9 +47,9 @@ It leads with a **100% full-viewport-width product carousel banner**, followed b
 1. Package the theme locally:
    ```bash
    pnpm run pack
-   # Outputs dist/meridian-showcase-1.1.1.zip
+   # Outputs dist/meridian-showcase-1.1.2.zip
    ```
-2. Open your Bubo Admin Console (`https://bubo-admin.v5ai.xin/cms?tab=themes`), click **Upload Theme**, and select `dist/meridian-showcase-1.1.1.zip`.
+2. Open your Bubo Admin Console (`https://bubo-admin.v5ai.xin/cms?tab=themes`), click **Upload Theme**, and select `dist/meridian-showcase-1.1.2.zip`.
 3. Bubo automatically validates `theme.json`, SemVer versioning, and all template syntax.
 4. Click **Configure** to customize branding, banners, and vision copy, inspect with **Preview**, then click **Apply & Publish** to trigger an SSG build.
 

@@ -5,7 +5,7 @@
 ## 核心亮点
 
 1. **首屏与屏幕等宽的全幅产品滚动 Banner**
-   - 预置 8 大产品官网默认数据：`baize.v5ai.xin`、`heron.v5ai.xin`、`kingfisher.v5ai.xin`、`nudge.v5ai.xin`、`ai.v5ai.xin`、`v5md.v5ai.xin`、`v5notes.v5ai.xin`、`v5xs.v5ai.xin`。
+   - 预置 8 大产品官网默认数据：`baize.v5ai.xin`、`heron.v5ai.xin`、`kingfisher.v5ai.xin`、`nudge.v5ai.xin`、`v5ai-nb.v5ai.xin`、`v5md.v5ai.xin`、`v5notes.v5ai.xin`、`v5xs.v5ai.xin`。
    - 支持自由新增 Banner：在 Bubo CMS 后台 **「自定义集合 → `banners`」** 中添加条目（填写标题、简介、上传 Banner 图，并在 `extra_data` 中配置 `url` / `badge` / `domain`），默认与预置 8 项合并展示，可在主题配置中选择追加在后、置顶在前或仅展示新增项。
    - 在 Bubo CMS 后台 **「主题配置 → 首屏滚动 Banner 排序」** 中，支持拖拽或点击 `↑ / ↓` 实时调整预置 8 个产品的轮播顺序与显隐开关。
    - 在 **「Banner 素材（1-4 / 5-8）」** 分组中，可直接通过媒体库为每个预置产品官网上传专属 Banner 图，并自由修改标题、标签、简介与官网地址；未上传图片时自动呈现高质感产品专属艺术画布。
@@ -26,6 +26,6 @@
 ## 安装与使用
 
 1. 打开 Bubo 管理后台 `CMS → 主题管理（/cms?tab=themes）`。
-2. 点击 **上传主题**，选择打包好的 `meridian-showcase-1.1.1.zip`。
+2. 点击 **上传主题**，选择打包好的 `meridian-showcase-1.1.2.zip`。
 3. 点击 **配置**，上传各产品官网 Banner 图、拖拽调整顺序、修改个人愿景与链接。
 4. 点击 **预览** 确认效果后，点击 **应用并发布** 完成静态站生成。

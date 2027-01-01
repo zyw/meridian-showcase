@@ -4,7 +4,7 @@
 
 **面向独立开发者与多产品矩阵的旗舰级 [Bubo CMS](https://v5ai.xin) 个人官网主题**
 
-[![Version](https://img.shields.io/badge/version-1.1.1-2563EB?style=flat-square)](./meridian-showcase/theme.json)
+[![Version](https://img.shields.io/badge/version-1.1.2-2563EB?style=flat-square)](./meridian-showcase/theme.json)
 [![Bubo Spec](https://img.shields.io/badge/Bubo%20CMS%20Spec-v1-0EA5E9?style=flat-square)](./meridian-showcase/theme.json)
 [![Settings](https://img.shields.io/badge/settings-97%20fields-6366F1?style=flat-square)](#2-themeconfig-配置项参考)
 [![i18n](https://img.shields.io/badge/i18n-zh--CN%20%7C%20en--US-10B981?style=flat-square)](./meridian-showcase/locales)
@@ -33,7 +33,7 @@
 ## ✨ 核心特性
 
 - **首屏等宽全幅滚动 Banner**：支持自动轮播、悬停暂停、左右切换、触屏滑动、键盘方向键与底部产品快捷 Dock；支持通过媒体库替换图片，并在后台通过自定义集合 `banners` 无限扩展。
-- **开箱即用的 8 产品矩阵**：内置 `baize.v5ai.xin`、`heron.v5ai.xin`、`kingfisher.v5ai.xin`、`nudge.v5ai.xin`、`ai.v5ai.xin`、`v5md.v5ai.xin`、`v5notes.v5ai.xin`、`v5xs.v5ai.xin` 完整默认配置与 WebP 视觉素材，支持与 CMS `projects` / `collections.products` 合并或替换展示。
+- **开箱即用的 8 产品矩阵**：内置 `baize.v5ai.xin`、`heron.v5ai.xin`、`kingfisher.v5ai.xin`、`nudge.v5ai.xin`、`v5ai-nb.v5ai.xin`、`v5md.v5ai.xin`、`v5notes.v5ai.xin`、`v5xs.v5ai.xin` 完整默认配置与 WebP 视觉素材，支持与 CMS `projects` / `collections.products` 合并或替换展示。
 - **高度可视化配置（9 组 · 97 项）**：覆盖品牌 Logo 与域名、明暗双色主题、强调色、首页 6 大板块编排、Banner 排序与素材、个人愿景、文章流、Now 生态指标及多栏自定义页脚。
 - **原生联动 Bubo CMS 能力**：集成 Uptime 在线状态绿点、动态导航、独立页面、分类/标签归档、文章目录大纲（TOC）、阅读进度条、`⌘K / Ctrl+K` 零后端全文搜索（`/search.json`）、图片全屏灯箱、RSS/Atom 订阅与页面隔离留言反馈组件。
 - **中英双语 & 轻量本地工具链**：内置 `zh-CN` / `en-US` 双语切换；仓库自带零外部运行时依赖的本地热重载预览服务器、静态构建脚本、`.zip` 打包校验与一键推送脚本。
@@ -47,9 +47,9 @@
 1. 本地打包主题（或使用已构建的压缩包）：
    ```bash
    pnpm run pack
-   # 生成 dist/meridian-showcase-1.1.1.zip
+   # 生成 dist/meridian-showcase-1.1.2.zip
    ```
-2. 登录 Bubo 管理后台（`https://bubo-admin.v5ai.xin/cms?tab=themes`），点击 **「上传主题」** 并选择生成的 `dist/meridian-showcase-1.1.1.zip`。
+2. 登录 Bubo 管理后台（`https://bubo-admin.v5ai.xin/cms?tab=themes`），点击 **「上传主题」** 并选择生成的 `dist/meridian-showcase-1.1.2.zip`。
 3. 上传时 Bubo 会自动校验 `theme.json`、SemVer 版本号与全部模板语法。
 4. 点击主题卡片的 **「配置」** 完成品牌、Banner 与愿景设置，点击 **「预览」** 确认效果后，执行 **「应用并发布」** 触发 SSG 构建上线。
 

@@ -82,7 +82,7 @@
       "online": true,
       "description": "基于 JDK 21、Spring Boot 4 与 AgentScope Java 2.0 构建，统一编排模型、Agent、RAG 知识库、MCP 工具与运行观测。",
       "tags": ["开源 AI 应用平台", "Spring Boot 4"],
-      "url": "https://ai.v5ai.xin"
+      "url": "https://v5ai-nb.v5ai.xin"
     },
     {
       "slug": "v5md",

@@ -1,7 +1,7 @@
 {
   "id": "meridian-showcase",
   "name": "Meridian Showcase · 子午展台",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "spec_version": 1,
   "author": {
     "name": "v5ai Studio",
@@ -155,7 +155,7 @@
             { "id": "heron", "label": "苍鹭 Heron · heron.v5ai.xin", "enabled": true },
             { "id": "kingfisher", "label": "翠鸟 Kingfisher · kingfisher.v5ai.xin", "enabled": true },
             { "id": "nudge", "label": "轻推 Nudge · nudge.v5ai.xin", "enabled": true },
-            { "id": "ai", "label": "v5ai-nb · ai.v5ai.xin", "enabled": true },
+            { "id": "ai", "label": "v5ai-nb · v5ai-nb.v5ai.xin", "enabled": true },
             { "id": "v5md", "label": "v5md · v5md.v5ai.xin", "enabled": true },
             { "id": "v5notes", "label": "V5notes · v5notes.v5ai.xin", "enabled": true },
             { "id": "v5xs", "label": "v5xs · v5xs.v5ai.xin", "enabled": true }
@@ -336,7 +336,7 @@
           "key": "banner_ai_url",
           "label": "5. v5ai-nb 官网地址",
           "type": "text",
-          "default": "https://ai.v5ai.xin"
+          "default": "https://v5ai-nb.v5ai.xin"
         },
         {
           "key": "banner_v5md_image",
@@ -705,7 +705,7 @@
           "type": "list",
           "help": "左侧填写链接名称，右侧填写跳转地址；清空列表可隐藏该栏。",
           "default": [
-            { "label": "v5ai-nb", "value": "https://ai.v5ai.xin" },
+            { "label": "v5ai-nb", "value": "https://v5ai-nb.v5ai.xin" },
             { "label": "v5md", "value": "https://v5md.v5ai.xin" },
             { "label": "V5notes", "value": "https://v5notes.v5ai.xin" },
             { "label": "v5xs", "value": "https://v5xs.v5ai.xin" }
